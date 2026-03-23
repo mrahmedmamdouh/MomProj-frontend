@@ -1,0 +1,281 @@
+
+"login.email.label" = "Email";
+"login.password.label" = "Password";
+"login.button" = "Login";
+"login.welcome.title" = "Welcome";
+"login.subtitle" = "Please login or register to continue";
+"login.new.user.prompt" = "New User? Register as:";
+"login.register.mom" = "Mom";
+"login.register.doctor" = "Doctor";
+
+"mom.registration.title" = "Mom Registration";
+"mom.registration.full.name" = "Full Name";
+"mom.registration.email" = "Email";
+"mom.registration.phone" = "Phone Number";
+"mom.registration.password" = "Password";
+"mom.registration.confirm.password" = "Confirm Password";
+"mom.registration.select.photo" = "Select Mom Photo";
+"mom.registration.select.nid.front" = "Select NID Front Photo";
+"mom.registration.select.nid.back" = "Select NID Back Photo";
+"mom.registration.marital.status" = "Marital Status";
+"mom.registration.single" = "Single";
+"mom.registration.married" = "Married";
+"mom.registration.divorced" = "Divorced";
+"mom.registration.widowed" = "Widowed";
+"mom.registration.photo.section.title" = "Mom Photo";
+"mom.registration.photo.selected" = "Mom Photo: Selected";
+"mom.registration.nid.section.title" = "NID Documents";
+"mom.registration.nid.front.selected" = "NID Front: Selected";
+"mom.registration.nid.back.selected" = "NID Back: Selected";
+"mom.registration.register.button" = "Register";
+
+"doctor.registration.title" = "Doctor Registration";
+"doctor.registration.full.name" = "Full Name";
+"doctor.registration.email" = "Email";
+"doctor.registration.phone" = "Phone Number";
+"doctor.registration.password" = "Password";
+"doctor.registration.confirm.password" = "Confirm Password";
+"doctor.registration.specialization" = "Medical Specialization";
+"doctor.registration.cardiology" = "Cardiology";
+"doctor.registration.pediatrics" = "Pediatrics";
+"doctor.registration.obstetrics" = "Obstetrics & Gynecology";
+"doctor.registration.general" = "General Medicine";
+"doctor.registration.orthopedics" = "Orthopedics";
+"doctor.registration.select.photo" = "Select Doctor Photo";
+"doctor.registration.select.nid.front" = "Select NID Front Photo";
+"doctor.registration.select.nid.back" = "Select NID Back Photo";
+"doctor.registration.photo.section.title" = "Doctor Photo";
+"doctor.registration.photo.selected" = "Doctor Photo: Selected";
+"doctor.registration.nid.section.title" = "NID Documents";
+"doctor.registration.nid.front.selected" = "NID Front: Selected";
+"doctor.registration.nid.back.selected" = "NID Back: Selected";
+"doctor.registration.register.button" = "Register";
+
+"mom.profile.title" = "Mom Profile";
+"mom.profile.edit" = "Edit Profile";
+"mom.profile.save" = "Save Profile";
+"mom.profile.cancel" = "Cancel";
+"mom.profile.saving.text" = "Saving...";
+"mom.profile.change.photo" = "Change Photo";
+"mom.profile.full.name" = "Full Name";
+"mom.profile.email" = "Email";
+"mom.profile.phone" = "Phone Number";
+"mom.profile.marital.status" = "Marital Status";
+"mom.profile.photo" = "Profile Photo";
+"mom.profile.updated.success" = "Profile updated successfully";
+"mom.profile.select.photo.title" = "Select Photo";
+"mom.profile.select.photo.message" = "Choose how to add your profile photo";
+"mom.profile.gallery.button" = "Gallery";
+"mom.profile.camera.button" = "Camera";
+
+"doctor.profile.title" = "Doctor Profile";
+"doctor.profile.edit" = "Edit Profile";
+"doctor.profile.save" = "Save Profile";
+"doctor.profile.cancel" = "Cancel";
+"doctor.profile.full.name" = "Full Name";
+"doctor.profile.email" = "Email";
+"doctor.profile.phone" = "Phone Number";
+"doctor.profile.specialization" = "Medical Specialization";
+"doctor.profile.change.photo" = "Change Photo";
+"doctor.profile.saving.text" = "Saving...";
+"doctor.profile.license.number" = "License Number";
+"doctor.profile.years.experience" = "Years of Experience";
+"doctor.profile.select.photo.title" = "Select Photo";
+"doctor.profile.select.photo.message" = "Choose how to add your profile photo";
+"doctor.profile.gallery.button" = "Gallery";
+"doctor.profile.camera.button" = "Camera";
+
+"photo.select.source" = "Select Photo Source";
+"photo.camera" = "Camera";
+"photo.gallery" = "Gallery";
+"photo.cancel" = "Cancel";
+
+"splash.title" = "Mom Care Platform";
+"splash.initializing" = "Initializing...";
+
+"success.title" = "Registration Successful!";
+"success.welcome.message" = "Welcome to Mom Care Platform! Your registration is complete.";
+"success.continue.button" = "Continue to Home";
+
+"home.good.morning" = "Good Morning";
+"home.good.afternoon" = "Good Afternoon";
+"home.good.evening" = "Good Evening";
+"home.logout" = "Logout";
+"home.welcome" = "Welcome";
+
+"mom.dashboard.welcome" = "Welcome to Mom Care";
+"mom.dashboard.subtitle" = "Your journey to better health starts here";
+"mom.dashboard.store.title" = "E-commerce Store";
+"mom.dashboard.store.description" = "Browse products and make purchases";
+"mom.dashboard.browse.products" = "Browse Products";
+"mom.dashboard.cart.title" = "Shopping Cart";
+"mom.dashboard.cart.empty" = "Your cart is empty";
+"mom.welcome.title" = "Welcome to Mom Care";
+"mom.health.journey.subtitle" = "Your journey to better health starts here";
+
+"doctor.dashboard.checking.authorization" = "Checking authorization...";
+"doctor.dashboard.welcome" = "Welcome to your dashboard!";
+"doctor.dashboard.account.approved" = "Your account is approved and ready to use.";
+"doctor.dashboard.waiting.title" = "Waiting for Admin Approval";
+"doctor.dashboard.waiting.message" = "Your account is pending admin approval. You will be able to access the dashboard once approved.";
+"doctor.dashboard.refresh.status" = "Refresh Status";
+"doctor.dashboard.logout" = "Logout";
+"doctor.waiting.approval.title" = "Waiting for Approval";
+"doctor.waiting.admin.approval" = "Waiting for Admin Approval";
+"doctor.waiting.review.message" = "Your doctor account is currently being reviewed by our admin team. You will receive a notification once your account has been approved.";
+"doctor.pending.approval.message" = "Your account is pending admin approval. You will be able to access the dashboard once approved.";
+"doctor.what.happens.next" = "What happens next?";
+"doctor.approval.steps" = "• Our team will verify your medical credentials\n• You'll receive an email notification once approved\n• Full dashboard access will be granted upon approval";
+"doctor.welcome.dashboard" = "Welcome to your dashboard!";
+"doctor.account.approved.ready" = "Your account is approved and ready to use.";
+
+"store.title" = "Store";
+"store.coming.soon" = "Coming Soon";
+"store.description" = "Your marketplace for healthcare products and services";
+"store.browse.button" = "Browse Store";
+"store.description.simple" = "Shop for products and services tailored for moms.";
+"mom.store.title" = "Mom Store";
+"mom.store.welcome" = "Welcome to the Mom Store! Here you can browse and purchase products specially curated for mothers.";
+"store.coming.soon.message" = "We're working hard to bring you the best shopping experience. Stay tuned for updates!";
+
+"shopping.cart.title" = "Shopping Cart";
+"cart.empty.message" = "Your cart is empty. Add items from the store to see them here.";
+"cart.functionality.coming.soon" = "Cart functionality coming soon";
+"cart.empty.detailed" = "Your cart is currently empty. Browse our store to add items to your cart.";
+"start.shopping.button" = "Start Shopping";
+"visit.store.message" = "Visit our store to discover amazing products for you and your family.";
+
+"more.logout" = "Logout";
+"more.settings.title" = "Settings";
+"more.about.title" = "About";
+"more.contact.us" = "Contact Us";
+"more.contact.us.subtitle" = "Get help and support";
+"more.about.app" = "About App";
+"more.about.app.subtitle" = "Version 1.0.0";
+"more.privacy.policy" = "Privacy Policy";
+"more.terms.of.service" = "Terms of Service";
+"more.profile.header.title" = "Profile";
+
+"nav.home" = "Home";
+"nav.store" = "Store";
+"nav.cart" = "Cart";
+"nav.more" = "More";
+
+"language.settings.title" = "Language Settings";
+"language.english" = "English";
+"language.arabic" = "العربية";
+"language.system" = "System Default";
+"language.change.title" = "Change Language";
+"language.change.message" = "Select your preferred language";
+
+"common.back.button" = "Back";
+"common.logout.button" = "Logout";
+"common.loading" = "Loading...";
+"common.error" = "Error";
+"common.ok" = "OK";
+"common.cancel" = "Cancel";
+"common.save" = "Save";
+"common.continue.shopping" = "Continue Shopping";
+"refresh.status.button" = "Refresh Status";
+
+"cd.back.button" = "Back";
+"cd.welcome.image" = "Welcome";
+"cd.store.image" = "Store";
+"cd.cart.image" = "Cart";
+"cd.waiting.image" = "Waiting";
+"cd.logout.button" = "Logout";
+"cd.view.profile" = "View Profile";
+"cd.waiting.approval" = "Waiting for approval";
+"cd.mom.care.logo" = "Mom Care Logo";
+"cd.open.menu.item" = "Open";
+
+"demo.user.name" = "Demo User";
+"demo.user.email" = "demo.user@example.com";
+"demo.password" = "password";
+"demo.doctor.name" = "Dr. Demo";
+"demo.doctor.email" = "dr.demo@example.com";
+
+"validation.email.invalid" = "Please enter a valid email address";
+"validation.password.short" = "Password must be at least 8 characters";
+"validation.password.mismatch" = "Passwords do not match";
+"validation.field.required" = "This field is required";
+"validation.phone.invalid" = "Please enter a valid phone number";
+
+"app.name" = "Mom Care";
+"app.title" = "MomProj";
+
+"error.category.system" = "System Error";
+"error.category.auth" = "Authentication Error";
+"error.category.user" = "User Error";
+"error.category.validation" = "Input Error";
+"error.category.ecommerce" = "Store Error";
+"error.category.cart" = "Cart Error";
+"error.category.order" = "Order Error";
+"error.category.payment" = "Payment Error";
+"error.button.dismiss" = "OK";
+"error.button.retry" = "Try Again";
+
+"error.sys.001" = "Internal server error. Please try again later.";
+"error.sys.002" = "Service is currently unavailable. Please try again later.";
+"error.sys.003" = "Connection failed. Please check your internet connection.";
+"error.sys.004" = "Request timed out. Please try again.";
+"error.sys.010" = "An unexpected error occurred. Please contact support.";
+
+"error.auth.001" = "Access denied. Please log in again.";
+"error.auth.002" = "Invalid email or password. Please try again.";
+"error.auth.003" = "Your session has expired. Please log in again.";
+"error.auth.004" = "Invalid authentication token. Please log in again.";
+"error.auth.005" = "Authentication required. Please log in to continue.";
+"error.auth.006" = "User account not found. Please check your credentials.";
+"error.auth.007" = "Access forbidden. You don't have permission to perform this action.";
+"error.auth.008" = "Account is temporarily locked. Please try again later.";
+"error.auth.009" = "Session refresh failed. Please log in again.";
+"error.auth.010" = "Invalid refresh token. Please log in again.";
+
+"error.user.001" = "User not found. Please check the information provided.";
+"error.user.002" = "An account with this email already exists.";
+"error.user.003" = "Invalid user information. Please check your input.";
+"error.user.004" = "Failed to update profile. Please try again.";
+"error.user.005" = "Failed to create ID record. Please try again.";
+"error.user.006" = "Failed to create mom profile. Please try again.";
+"error.user.007" = "Failed to create doctor profile. Please try again.";
+"error.user.008" = "Failed to create user account. Please try again.";
+"error.user.009" = "File upload failed. Please try again.";
+"error.user.010" = "Invalid file type. Please select a valid image file.";
+
+"error.val.001" = "Please check your input and try again.";
+"error.val.002" = "Please enter a valid email address.";
+"error.val.003" = "Password is too weak. Please use a stronger password.";
+"error.val.004" = "Please fill in all required fields.";
+"error.val.005" = "Invalid data provided. Please check your input.";
+"error.val.006" = "This information already exists. Please use different details.";
+"error.val.007" = "Please enter a valid phone number.";
+
+"error.ecom.001" = "Product not found. It may have been removed or is no longer available.";
+"error.ecom.002" = "Category not found. Please try browsing other categories.";
+"error.ecom.003" = "Product variant not found. Please select a different option.";
+"error.ecom.004" = "Seller not found. This store may no longer be available.";
+"error.ecom.005" = "Insufficient stock. Please reduce the quantity or try again later.";
+"error.ecom.006" = "Invalid price information. Please refresh and try again.";
+"error.ecom.007" = "Product already exists with this information.";
+"error.ecom.008" = "Category already exists with this name.";
+"error.ecom.009" = "Special offer not found. It may have expired.";
+
+"error.cart.001" = "Shopping cart not found. Please refresh and try again.";
+"error.cart.002" = "Item not found in cart. It may have been removed.";
+"error.cart.003" = "Invalid quantity. Please enter a valid number.";
+"error.cart.004" = "Failed to update cart. Please try again.";
+"error.cart.005" = "Failed to remove item from cart. Please try again.";
+"error.cart.006" = "Failed to clear cart. Please try again.";
+
+"error.order.001" = "Order not found. Please check your order history.";
+"error.order.002" = "Invalid order status. Please contact support.";
+"error.order.003" = "Failed to create order. Please try again.";
+"error.order.004" = "Failed to update order. Please contact support.";
+"error.order.005" = "Order has already been cancelled and cannot be modified.";
+
+"error.pay.001" = "Payment information not found. Please try again.";
+"error.pay.002" = "Payment failed. Please check your payment method and try again.";
+"error.pay.003" = "Invalid payment method. Please select a different payment option.";
+"error.pay.004" = "Transaction failed. Please try again or contact your bank.";
+"error.pay.005" = "Payment has already been processed for this order.";

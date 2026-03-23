@@ -1,0 +1,18 @@
+features:
+  coroutines:
+    enabled: true
+  flows:
+    enabled: true
+  suspend_functions:
+    enabled: true
+  sealed_classes:
+    enabled: true
+
+swift:
+  expose_flow_property_wrapper: true
+
+export_configurations:
+  - export_class: "com.evelolvetech.momproj.presentation.viewmodels.BaseViewModel"
+    export_flows: true
+  - export_class: "com.evelolvetech.momproj.presentation.viewmodels.MomRegistrationViewModel"
+    export_flows: true

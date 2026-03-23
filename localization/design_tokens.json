@@ -1,0 +1,550 @@
+{
+  "colors": {
+    "material_design": {
+      "md_theme_light_primary": "#B0006D",
+      "md_theme_light_onPrimary": "#FFFFFF",
+      "md_theme_light_primaryContainer": "#FFD9E3",
+      "md_theme_light_onPrimaryContainer": "#3E0020",
+      "md_theme_light_secondary": "#74565F",
+      "md_theme_light_onSecondary": "#FFFFFF",
+      "md_theme_light_secondaryContainer": "#FFD9E3",
+      "md_theme_light_onSecondaryContainer": "#2B151C",
+      "md_theme_light_tertiary": "#7D5635",
+      "md_theme_light_onTertiary": "#FFFFFF",
+      "md_theme_light_tertiaryContainer": "#FFDC C1",
+      "md_theme_light_onTertiaryContainer": "#2E1500",
+      "md_theme_light_error": "#BA1A1A",
+      "md_theme_light_errorContainer": "#FFDAD6",
+      "md_theme_light_onError": "#FFFFFF",
+      "md_theme_light_onErrorContainer": "#410002",
+      "md_theme_light_background": "#FFFBFF",
+      "md_theme_light_onBackground": "#201A1B",
+      "md_theme_light_surface": "#FFFBFF",
+      "md_theme_light_onSurface": "#201A1B",
+      "md_theme_light_surfaceVariant": "#F2DDE2",
+      "md_theme_light_onSurfaceVariant": "#514347",
+      "md_theme_light_outline": "#837377",
+      "md_theme_light_inverseOnSurface": "#FAEEF0",
+      "md_theme_light_inverseSurface": "#352F30",
+      "md_theme_light_inversePrimary": "#FFB1C8",
+      "md_theme_light_outlineVariant": "#D5C2C6",
+      "md_theme_light_scrim": "#000000"
+    },
+    "dark_theme": {
+      "md_theme_dark_primary": "#FFB1C8",
+      "md_theme_dark_onPrimary": "#5E1135",
+      "md_theme_dark_primaryContainer": "#86264F",
+      "md_theme_dark_onPrimaryContainer": "#FFD9E3",
+      "md_theme_dark_secondary": "#E2BDC7",
+      "md_theme_dark_onSecondary": "#422931",
+      "md_theme_dark_secondaryContainer": "#5A3F48",
+      "md_theme_dark_onSecondaryContainer": "#FFD9E3",
+      "md_theme_dark_tertiary": "#E6C18D",
+      "md_theme_dark_onTertiary": "#46290C",
+      "md_theme_dark_tertiaryContainer": "#603F20",
+      "md_theme_dark_onTertiaryContainer": "#FFDCC1",
+      "md_theme_dark_error": "#FFB4AB",
+      "md_theme_dark_errorContainer": "#93000A",
+      "md_theme_dark_onError": "#690005",
+      "md_theme_dark_onErrorContainer": "#FFDAD6",
+      "md_theme_dark_background": "#201A1B",
+      "md_theme_dark_onBackground": "#EBE0E1",
+      "md_theme_dark_surface": "#201A1B",
+      "md_theme_dark_onSurface": "#EBE0E1",
+      "md_theme_dark_surfaceVariant": "#514347",
+      "md_theme_dark_onSurfaceVariant": "#D5C2C6",
+      "md_theme_dark_outline": "#9E8C90",
+      "md_theme_dark_inverseOnSurface": "#201A1B",
+      "md_theme_dark_inverseSurface": "#EBE0E1",
+      "md_theme_dark_inversePrimary": "#B0006D",
+      "md_theme_dark_outlineVariant": "#514347",
+      "md_theme_dark_scrim": "#000000"
+    },
+    "extended": {
+      "success": "#4CAF50",
+      "success_container": "#C8E6C9",
+      "on_success": "#FFFFFF",
+      "on_success_container": "#1B5E20",
+      "warning": "#FF9800",
+      "warning_container": "#FFE0B2",
+      "on_warning": "#FFFFFF",
+      "on_warning_container": "#E65100",
+      "info": "#2196F3",
+      "info_container": "#BBDEFB",
+      "on_info": "#FFFFFF",
+      "on_info_container": "#0D47A1",
+      "neutral": "#9E9E9E",
+      "neutral_container": "#F5F5F5",
+      "on_neutral": "#FFFFFF",
+      "on_neutral_container": "#424242",
+      "mom_pink": "#E91E63",
+      "mom_pink_container": "#FCE4EC",
+      "on_mom_pink": "#FFFFFF",
+      "on_mom_pink_container": "#880E4F",
+      "doctor_blue": "#2196F3",
+      "doctor_blue_container": "#E3F2FD",
+      "on_doctor_blue": "#FFFFFF",
+      "on_doctor_blue_container": "#0D47A1"
+    },
+    "error_categories": {
+      "error_system_color": "#FF5722",
+      "error_auth_color": "#F44336",
+      "error_user_color": "#E91E63",
+      "error_validation_color": "#FF9800",
+      "error_ecommerce_color": "#9C27B0",
+      "error_cart_color": "#673AB7",
+      "error_order_color": "#3F51B5",
+      "error_payment_color": "#F44336"
+    }
+  },
+  "icons": {
+    "navigation": {
+      "home": {
+        "android": "Icons.Default.Home",
+        "ios": "house"
+      },
+      "home_outlined": {
+        "android": "Icons.Outlined.Home",
+        "ios": "house"
+      },
+      "store": {
+        "android": "Icons.Default.Store",
+        "ios": "storefront"
+      },
+      "store_outlined": {
+        "android": "Icons.Outlined.Store",
+        "ios": "storefront"
+      },
+      "cart": {
+        "android": "Icons.Default.ShoppingCart",
+        "ios": "cart"
+      },
+      "cart_outlined": {
+        "android": "Icons.Outlined.ShoppingCart",
+        "ios": "cart"
+      },
+      "profile": {
+        "android": "Icons.Default.Person",
+        "ios": "person"
+      },
+      "profile_outlined": {
+        "android": "Icons.Outlined.Person",
+        "ios": "person"
+      },
+      "more": {
+        "android": "Icons.Default.MoreHoriz",
+        "ios": "ellipsis"
+      },
+      "back": {
+        "android": "Icons.AutoMirrored.Default.ArrowBack",
+        "ios": "chevron.left"
+      },
+      "forward": {
+        "android": "Icons.AutoMirrored.Default.ArrowForward",
+        "ios": "chevron.right"
+      }
+    },
+    "actions": {
+      "add": {
+        "android": "Icons.Default.Add",
+        "ios": "plus"
+      },
+      "edit": {
+        "android": "Icons.Default.Edit",
+        "ios": "pencil"
+      },
+      "delete": {
+        "android": "Icons.Default.Delete",
+        "ios": "trash"
+      },
+      "close": {
+        "android": "Icons.Default.Close",
+        "ios": "xmark"
+      },
+      "menu": {
+        "android": "Icons.Default.Menu",
+        "ios": "line.horizontal.3"
+      },
+      "search": {
+        "android": "Icons.Default.Search",
+        "ios": "magnifyingglass"
+      },
+      "filter": {
+        "android": "Icons.Default.FilterList",
+        "ios": "line.horizontal.3.decrease"
+      },
+      "sort": {
+        "android": "Icons.AutoMirrored.Default.Sort",
+        "ios": "arrow.up.arrow.down"
+      }
+    },
+    "authentication": {
+      "login": {
+        "android": "Icons.AutoMirrored.Default.Login",
+        "ios": "arrow.right.square"
+      },
+      "logout": {
+        "android": "Icons.AutoMirrored.Default.Logout",
+        "ios": "arrow.left.square"
+      },
+      "lock": {
+        "android": "Icons.Default.Lock",
+        "ios": "lock"
+      },
+      "unlock": {
+        "android": "Icons.Default.LockOpen",
+        "ios": "lock.open"
+      },
+      "visibility": {
+        "android": "Icons.Default.Visibility",
+        "ios": "eye"
+      },
+      "visibility_off": {
+        "android": "Icons.Default.VisibilityOff",
+        "ios": "eye.slash"
+      },
+      "security": {
+        "android": "Icons.Default.Security",
+        "ios": "shield"
+      }
+    },
+    "contact": {
+      "email": {
+        "android": "Icons.Default.Email",
+        "ios": "envelope"
+      },
+      "phone": {
+        "android": "Icons.Default.Phone",
+        "ios": "phone"
+      },
+      "location": {
+        "android": "Icons.Default.LocationOn",
+        "ios": "location"
+      },
+      "calendar": {
+        "android": "Icons.Default.DateRange",
+        "ios": "calendar"
+      },
+      "time": {
+        "android": "Icons.Default.Schedule",
+        "ios": "clock"
+      }
+    },
+    "medical": {
+      "medical": {
+        "android": "Icons.Default.LocalHospital",
+        "ios": "cross.case"
+      },
+      "doctor": {
+        "android": "Icons.Default.MedicalServices",
+        "ios": "stethoscope"
+      },
+      "medication": {
+        "android": "Icons.Default.Medication",
+        "ios": "pills"
+      },
+      "heart": {
+        "android": "Icons.Default.Favorite",
+        "ios": "heart.fill"
+      },
+      "heart_outlined": {
+        "android": "Icons.Outlined.FavoriteBorder",
+        "ios": "heart"
+      },
+      "health": {
+        "android": "Icons.Default.HealthAndSafety",
+        "ios": "heart.text.square"
+      },
+      "emergency": {
+        "android": "Icons.Default.Emergency",
+        "ios": "exclamationmark.triangle"
+      },
+      "pregnancy": {
+        "android": "Icons.Default.PregnantWoman",
+        "ios": "figure.stand"
+      },
+      "baby": {
+        "android": "Icons.Default.ChildCare",
+        "ios": "figure.and.child.holdinghands"
+      }
+    },
+    "status": {
+      "error": {
+        "android": "Icons.Default.Error",
+        "ios": "exclamationmark.circle"
+      },
+      "warning": {
+        "android": "Icons.Default.Warning",
+        "ios": "exclamationmark.triangle"
+      },
+      "info": {
+        "android": "Icons.Default.Info",
+        "ios": "info.circle"
+      },
+      "success": {
+        "android": "Icons.Default.Check",
+        "ios": "checkmark.circle"
+      },
+      "loading": {
+        "android": "Icons.Default.Refresh",
+        "ios": "arrow.clockwise"
+      },
+      "check_circle": {
+        "android": "Icons.Default.CheckCircle",
+        "ios": "checkmark.circle.fill"
+      },
+      "error_circle": {
+        "android": "Icons.Default.Error",
+        "ios": "exclamationmark.circle.fill"
+      },
+      "warning_circle": {
+        "android": "Icons.Default.Warning",
+        "ios": "exclamationmark.triangle.fill"
+      },
+      "info_circle": {
+        "android": "Icons.Default.Info",
+        "ios": "info.circle.fill"
+      }
+    },
+    "communication": {
+      "call": {
+        "android": "Icons.Default.Call",
+        "ios": "phone"
+      },
+      "videocall": {
+        "android": "Icons.Default.VideoCall",
+        "ios": "video"
+      },
+      "message": {
+        "android": "Icons.AutoMirrored.Default.Message",
+        "ios": "message"
+      },
+      "chat": {
+        "android": "Icons.AutoMirrored.Default.Chat",
+        "ios": "bubble.left"
+      },
+      "notification": {
+        "android": "Icons.Default.Notifications",
+        "ios": "bell"
+      },
+      "notification_off": {
+        "android": "Icons.Default.NotificationsOff",
+        "ios": "bell.slash"
+      }
+    },
+    "documents": {
+      "document": {
+        "android": "Icons.Default.Description",
+        "ios": "doc"
+      },
+      "upload": {
+        "android": "Icons.Default.CloudUpload",
+        "ios": "icloud.and.arrow.up"
+      },
+      "download": {
+        "android": "Icons.Default.CloudDownload",
+        "ios": "icloud.and.arrow.down"
+      },
+      "attachment": {
+        "android": "Icons.Default.Attachment",
+        "ios": "paperclip"
+      },
+      "pdf": {
+        "android": "Icons.Default.PictureAsPdf",
+        "ios": "doc.richtext"
+      },
+      "image": {
+        "android": "Icons.Default.Image",
+        "ios": "photo"
+      },
+      "camera": {
+        "android": "Icons.Default.CameraAlt",
+        "ios": "camera"
+      },
+      "gallery": {
+        "android": "Icons.Default.PhotoLibrary",
+        "ios": "photo.on.rectangle"
+      }
+    },
+    "ecommerce": {
+      "payment": {
+        "android": "Icons.Default.Payment",
+        "ios": "creditcard"
+      },
+      "credit_card": {
+        "android": "Icons.Default.CreditCard",
+        "ios": "creditcard"
+      },
+      "money": {
+        "android": "Icons.Default.AttachMoney",
+        "ios": "dollarsign.circle"
+      },
+      "discount": {
+        "android": "Icons.Default.LocalOffer",
+        "ios": "tag"
+      },
+      "favorite": {
+        "android": "Icons.Default.Favorite",
+        "ios": "heart.fill"
+      },
+      "favorite_outlined": {
+        "android": "Icons.Outlined.FavoriteBorder",
+        "ios": "heart"
+      },
+      "add_to_cart": {
+        "android": "Icons.Default.AddShoppingCart",
+        "ios": "cart.badge.plus"
+      },
+      "remove_from_cart": {
+        "android": "Icons.Default.RemoveShoppingCart",
+        "ios": "cart.badge.minus"
+      }
+    },
+    "settings": {
+      "settings": {
+        "android": "Icons.Default.Settings",
+        "ios": "gearshape"
+      },
+      "language": {
+        "android": "Icons.Default.Language",
+        "ios": "globe"
+      },
+      "theme": {
+        "android": "Icons.Default.Palette",
+        "ios": "paintbrush"
+      },
+      "privacy": {
+        "android": "Icons.Default.Security",
+        "ios": "shield"
+      },
+      "about": {
+        "android": "Icons.Default.Info",
+        "ios": "info.circle"
+      },
+      "help": {
+        "android": "Icons.AutoMirrored.Default.Help",
+        "ios": "questionmark.circle"
+      },
+      "support": {
+        "android": "Icons.Default.Support",
+        "ios": "person.crop.circle.badge.questionmark"
+      },
+      "contact_us": {
+        "android": "Icons.AutoMirrored.Default.ContactSupport",
+        "ios": "envelope.badge"
+      }
+    },
+    "system": {
+      "wifi": {
+        "android": "Icons.Default.Wifi",
+        "ios": "wifi"
+      },
+      "wifi_off": {
+        "android": "Icons.Default.WifiOff",
+        "ios": "wifi.slash"
+      },
+      "sync": {
+        "android": "Icons.Default.Sync",
+        "ios": "arrow.clockwise"
+      },
+      "sync_problem": {
+        "android": "Icons.Default.SyncProblem",
+        "ios": "arrow.clockwise.circle"
+      },
+      "offline": {
+        "android": "Icons.Default.CloudOff",
+        "ios": "icloud.slash"
+      },
+      "online": {
+        "android": "Icons.Default.Cloud",
+        "ios": "icloud"
+      },
+      "update": {
+        "android": "Icons.Default.Update",
+        "ios": "arrow.clockwise.circle"
+      }
+    },
+    "navigation_controls": {
+      "expand": {
+        "android": "Icons.Default.ExpandMore",
+        "ios": "chevron.down"
+      },
+      "collapse": {
+        "android": "Icons.Default.ExpandLess",
+        "ios": "chevron.up"
+      },
+      "next": {
+        "android": "Icons.AutoMirrored.Default.NavigateNext",
+        "ios": "chevron.right"
+      },
+      "previous": {
+        "android": "Icons.AutoMirrored.Default.NavigateBefore",
+        "ios": "chevron.left"
+      },
+      "first": {
+        "android": "Icons.Default.FirstPage",
+        "ios": "chevron.left.2"
+      },
+      "last": {
+        "android": "Icons.AutoMirrored.Default.LastPage",
+        "ios": "chevron.right.2"
+      }
+    },
+    "rating": {
+      "star": {
+        "android": "Icons.Default.Star",
+        "ios": "star.fill"
+      },
+      "star_outlined": {
+        "android": "Icons.Outlined.Star",
+        "ios": "star"
+      },
+      "star_half": {
+        "android": "Icons.AutoMirrored.Default.StarHalf",
+        "ios": "star.lefthalf.fill"
+      },
+      "thumb_up": {
+        "android": "Icons.Default.ThumbUp",
+        "ios": "hand.thumbsup"
+      },
+      "thumb_down": {
+        "android": "Icons.Default.ThumbDown",
+        "ios": "hand.thumbsdown"
+      }
+    },
+    "error_categories": {
+      "system_error": {
+        "android": "Icons.Default.Settings",
+        "ios": "gear.badge.xmark"
+      },
+      "auth_error": {
+        "android": "Icons.Default.Lock",
+        "ios": "lock.slash"
+      },
+      "user_error": {
+        "android": "Icons.Default.Person",
+        "ios": "person.crop.circle.badge.xmark"
+      },
+      "validation_error": {
+        "android": "Icons.Default.Warning",
+        "ios": "exclamationmark.triangle"
+      },
+      "ecommerce_error": {
+        "android": "Icons.Default.ShoppingCart",
+        "ios": "cart.badge.minus"
+      },
+      "cart_error": {
+        "android": "Icons.Default.ShoppingCart",
+        "ios": "cart.fill.badge.minus"
+      },
+      "order_error": {
+        "android": "Icons.Default.Description",
+        "ios": "doc.text.fill.badge.ellipsis"
+      },
+      "payment_error": {
+        "android": "Icons.Default.CreditCard",
+        "ios": "creditcard.trianglebadge.exclamationmark"
+      }
+    }
+  }
+}

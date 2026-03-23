@@ -1,0 +1,11 @@
+{
+    "mcpServers": {
+      "notionApi": {
+        "command": "npx",
+        "args": ["-y", "@notionhq/notion-mcp-server"],
+        "env": {
+          "NOTION_TOKEN": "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"
+        }
+      }
+    }
+  }

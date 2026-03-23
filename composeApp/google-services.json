@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "653331769497",
+    "project_id": "momproject-c444c",
+    "storage_bucket": "momproject-c444c.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:653331769497:android:b0bf39666ea0baa585f008",
+        "android_client_info": {
+          "package_name": "com.evelolvetech.momproj"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC7rMBYvOOlCje0S1ZfKpvjsGQTLmlHutY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

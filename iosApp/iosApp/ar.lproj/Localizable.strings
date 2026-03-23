@@ -1,0 +1,281 @@
+
+"login.email.label" = "البريد الإلكتروني";
+"login.password.label" = "كلمة المرور";
+"login.button" = "تسجيل الدخول";
+"login.welcome.title" = "مرحباً";
+"login.subtitle" = "يرجى تسجيل الدخول أو التسجيل للمتابعة";
+"login.new.user.prompt" = "مستخدم جديد؟ سجل كـ:";
+"login.register.mom" = "أم";
+"login.register.doctor" = "طبيب";
+
+"mom.registration.title" = "تسجيل الأم";
+"mom.registration.full.name" = "الاسم الكامل";
+"mom.registration.email" = "البريد الإلكتروني";
+"mom.registration.phone" = "رقم الهاتف";
+"mom.registration.password" = "كلمة المرور";
+"mom.registration.confirm.password" = "تأكيد كلمة المرور";
+"mom.registration.select.photo" = "اختيار صورة الأم";
+"mom.registration.select.nid.front" = "اختيار صورة الهوية الأمامية";
+"mom.registration.select.nid.back" = "اختيار صورة الهوية الخلفية";
+"mom.registration.marital.status" = "الحالة الاجتماعية";
+"mom.registration.single" = "أعزب";
+"mom.registration.married" = "متزوج";
+"mom.registration.divorced" = "مطلق";
+"mom.registration.widowed" = "أرمل";
+"mom.registration.photo.section.title" = "صورة الأم";
+"mom.registration.photo.selected" = "صورة الأم: تم اختيارها";
+"mom.registration.nid.section.title" = "وثائق الهوية الوطنية";
+"mom.registration.nid.front.selected" = "الهوية الأمامية: تم اختيارها";
+"mom.registration.nid.back.selected" = "الهوية الخلفية: تم اختيارها";
+"mom.registration.register.button" = "تسجيل";
+
+"doctor.registration.title" = "تسجيل الطبيب";
+"doctor.registration.full.name" = "الاسم الكامل";
+"doctor.registration.email" = "البريد الإلكتروني";
+"doctor.registration.phone" = "رقم الهاتف";
+"doctor.registration.password" = "كلمة المرور";
+"doctor.registration.confirm.password" = "تأكيد كلمة المرور";
+"doctor.registration.specialization" = "التخصص الطبي";
+"doctor.registration.cardiology" = "أمراض القلب";
+"doctor.registration.pediatrics" = "طب الأطفال";
+"doctor.registration.obstetrics" = "أمراض النساء والتوليد";
+"doctor.registration.general" = "الطب العام";
+"doctor.registration.orthopedics" = "طب العظام";
+"doctor.registration.select.photo" = "اختيار صورة الطبيب";
+"doctor.registration.select.nid.front" = "اختيار صورة الهوية الأمامية";
+"doctor.registration.select.nid.back" = "اختيار صورة الهوية الخلفية";
+"doctor.registration.photo.section.title" = "صورة الطبيب";
+"doctor.registration.photo.selected" = "صورة الطبيب: تم اختيارها";
+"doctor.registration.nid.section.title" = "وثائق الهوية الوطنية";
+"doctor.registration.nid.front.selected" = "الهوية الأمامية: تم اختيارها";
+"doctor.registration.nid.back.selected" = "الهوية الخلفية: تم اختيارها";
+"doctor.registration.register.button" = "تسجيل";
+
+"mom.profile.title" = "الملف الشخصي للأم";
+"mom.profile.edit" = "تعديل الملف الشخصي";
+"mom.profile.save" = "حفظ الملف الشخصي";
+"mom.profile.cancel" = "إلغاء";
+"mom.profile.saving.text" = "جارٍ الحفظ...";
+"mom.profile.change.photo" = "تغيير الصورة";
+"mom.profile.full.name" = "الاسم الكامل";
+"mom.profile.email" = "البريد الإلكتروني";
+"mom.profile.phone" = "رقم الهاتف";
+"mom.profile.marital.status" = "الحالة الاجتماعية";
+"mom.profile.photo" = "الصورة الشخصية";
+"mom.profile.updated.success" = "تم تحديث الملف الشخصي بنجاح";
+"mom.profile.select.photo.title" = "اختيار صورة";
+"mom.profile.select.photo.message" = "اختر كيفية إضافة صورة الملف الشخصي";
+"mom.profile.gallery.button" = "المعرض";
+"mom.profile.camera.button" = "الكاميرا";
+
+"doctor.profile.title" = "الملف الشخصي للطبيب";
+"doctor.profile.edit" = "تعديل الملف الشخصي";
+"doctor.profile.save" = "حفظ الملف الشخصي";
+"doctor.profile.cancel" = "إلغاء";
+"doctor.profile.full.name" = "الاسم الكامل";
+"doctor.profile.email" = "البريد الإلكتروني";
+"doctor.profile.phone" = "رقم الهاتف";
+"doctor.profile.specialization" = "التخصص الطبي";
+"doctor.profile.change.photo" = "تغيير الصورة";
+"doctor.profile.saving.text" = "جارٍ الحفظ...";
+"doctor.profile.license.number" = "رقم الترخيص";
+"doctor.profile.years.experience" = "سنوات الخبرة";
+"doctor.profile.select.photo.title" = "اختيار صورة";
+"doctor.profile.select.photo.message" = "اختر كيفية إضافة صورة الملف الشخصي";
+"doctor.profile.gallery.button" = "المعرض";
+"doctor.profile.camera.button" = "الكاميرا";
+
+"photo.select.source" = "اختيار مصدر الصورة";
+"photo.camera" = "الكاميرا";
+"photo.gallery" = "المعرض";
+"photo.cancel" = "إلغاء";
+
+"splash.title" = "منصة رعاية الأم";
+"splash.initializing" = "جارٍ التهيئة...";
+
+"success.title" = "تم التسجيل بنجاح!";
+"success.welcome.message" = "مرحباً بك في منصة رعاية الأم! تم إكمال تسجيلك بنجاح.";
+"success.continue.button" = "المتابعة إلى الرئيسية";
+
+"home.good.morning" = "صباح الخير";
+"home.good.afternoon" = "مساء الخير";
+"home.good.evening" = "مساء الخير";
+"home.logout" = "تسجيل الخروج";
+"home.welcome" = "مرحباً";
+
+"mom.dashboard.welcome" = "مرحباً بك في رعاية الأم";
+"mom.dashboard.subtitle" = "رحلتك نحو صحة أفضل تبدأ من هنا";
+"mom.dashboard.store.title" = "المتجر الإلكتروني";
+"mom.dashboard.store.description" = "تصفح المنتجات وقم بالشراء";
+"mom.dashboard.browse.products" = "تصفح المنتجات";
+"mom.dashboard.cart.title" = "عربة التسوق";
+"mom.dashboard.cart.empty" = "عربة التسوق فارغة";
+"mom.welcome.title" = "مرحباً بك في رعاية الأم";
+"mom.health.journey.subtitle" = "رحلتك نحو صحة أفضل تبدأ من هنا";
+
+"doctor.dashboard.checking.authorization" = "جاري التحقق من التفويض...";
+"doctor.dashboard.welcome" = "مرحباً بك في لوحة التحكم!";
+"doctor.dashboard.account.approved" = "تم الموافقة على حسابك وهو جاهز للاستخدام.";
+"doctor.dashboard.waiting.title" = "في انتظار موافقة المدير";
+"doctor.dashboard.waiting.message" = "حسابك في انتظار موافقة المدير. ستتمكن من الوصول إلى لوحة التحكم بمجرد الموافقة.";
+"doctor.dashboard.refresh.status" = "تحديث الحالة";
+"doctor.dashboard.logout" = "تسجيل الخروج";
+"doctor.waiting.approval.title" = "في انتظار الموافقة";
+"doctor.waiting.admin.approval" = "في انتظار موافقة المشرف";
+"doctor.waiting.review.message" = "حساب الطبيب الخاص بك قيد المراجعة من قبل فريق الإدارة. ستتلقى إشعاراً بمجرد الموافقة على حسابك.";
+"doctor.pending.approval.message" = "حسابك في انتظار موافقة المشرف. ستتمكن من الوصول إلى لوحة التحكم بمجرد الموافقة.";
+"doctor.what.happens.next" = "ماذا يحدث بعد ذلك؟";
+"doctor.approval.steps" = "• سيقوم فريقنا بالتحقق من أوراق اعتمادك الطبية\n• ستتلقى إشعاراً عبر البريد الإلكتروني بمجرد الموافقة\n• سيتم منح الوصول الكامل للوحة التحكم عند الموافقة";
+"doctor.welcome.dashboard" = "مرحباً بك في لوحة التحكم الخاصة بك!";
+"doctor.account.approved.ready" = "تم الموافقة على حسابك وهو جاهز للاستخدام.";
+
+"store.title" = "المتجر";
+"store.coming.soon" = "قريباً";
+"store.description" = "السوق الخاص بك للمنتجات والخدمات الصحية";
+"store.browse.button" = "تصفح المتجر";
+"store.description.simple" = "تسوق للمنتجات والخدمات المصممة للأمهات.";
+"mom.store.title" = "متجر الأم";
+"mom.store.welcome" = "مرحباً بك في متجر الأم! يمكنك هنا تصفح وشراء المنتجات المصممة خصيصاً للأمهات.";
+"store.coming.soon.message" = "نعمل بجد لنقدم لك أفضل تجربة تسوق. ترقب التحديثات!";
+
+"shopping.cart.title" = "عربة التسوق";
+"cart.empty.message" = "عربة التسوق فارغة. أضف عناصر من المتجر لتراها هنا.";
+"cart.functionality.coming.soon" = "وظائف عربة التسوق قريباً";
+"cart.empty.detailed" = "عربة التسوق فارغة حالياً. تصفح متجرنا لإضافة عناصر إلى عربة التسوق.";
+"start.shopping.button" = "ابدأ التسوق";
+"visit.store.message" = "زُر متجرنا لاكتشاف منتجات رائعة لك ولعائلتك.";
+
+"more.logout" = "تسجيل الخروج";
+"more.settings.title" = "الإعدادات";
+"more.about.title" = "حول";
+"more.contact.us" = "اتصل بنا";
+"more.contact.us.subtitle" = "احصل على المساعدة والدعم";
+"more.about.app" = "حول التطبيق";
+"more.about.app.subtitle" = "الإصدار 1.0.0";
+"more.privacy.policy" = "سياسة الخصوصية";
+"more.terms.of.service" = "شروط الخدمة";
+"more.profile.header.title" = "الملف الشخصي";
+
+"nav.home" = "الرئيسية";
+"nav.store" = "المتجر";
+"nav.cart" = "السلة";
+"nav.more" = "المزيد";
+
+"language.settings.title" = "إعدادات اللغة";
+"language.english" = "English";
+"language.arabic" = "العربية";
+"language.system" = "افتراضي النظام";
+"language.change.title" = "تغيير اللغة";
+"language.change.message" = "اختر لغتك المفضلة";
+
+"common.back.button" = "رجوع";
+"common.logout.button" = "تسجيل الخروج";
+"common.loading" = "جاري التحميل...";
+"common.error" = "خطأ";
+"common.ok" = "موافق";
+"common.cancel" = "إلغاء";
+"common.save" = "حفظ";
+"common.continue.shopping" = "متابعة التسوق";
+"refresh.status.button" = "تحديث الحالة";
+
+"cd.back.button" = "رجوع";
+"cd.welcome.image" = "مرحباً";
+"cd.store.image" = "المتجر";
+"cd.cart.image" = "عربة التسوق";
+"cd.waiting.image" = "انتظار";
+"cd.logout.button" = "تسجيل الخروج";
+"cd.view.profile" = "عرض الملف الشخصي";
+"cd.waiting.approval" = "في انتظار الموافقة";
+"cd.mom.care.logo" = "شعار رعاية الأم";
+"cd.open.menu.item" = "فتح";
+
+"demo.user.name" = "مستخدم تجريبي";
+"demo.user.email" = "demo.user@example.com";
+"demo.password" = "كلمة المرور";
+"demo.doctor.name" = "دكتور تجريبي";
+"demo.doctor.email" = "dr.demo@example.com";
+
+"validation.email.invalid" = "يرجى إدخال عنوان بريد إلكتروني صحيح";
+"validation.password.short" = "يجب أن تكون كلمة المرور 8 أحرف على الأقل";
+"validation.password.mismatch" = "كلمات المرور غير متطابقة";
+"validation.field.required" = "هذا الحقل مطلوب";
+"validation.phone.invalid" = "يرجى إدخال رقم هاتف صحيح";
+
+"app.name" = "رعاية الأم";
+"app.title" = "مشروع الأم";
+
+"error.category.system" = "خطأ في النظام";
+"error.category.auth" = "خطأ في المصادقة";
+"error.category.user" = "خطأ في المستخدم";
+"error.category.validation" = "خطأ في الإدخال";
+"error.category.ecommerce" = "خطأ في المتجر";
+"error.category.cart" = "خطأ في السلة";
+"error.category.order" = "خطأ في الطلب";
+"error.category.payment" = "خطأ في الدفع";
+"error.button.dismiss" = "حسناً";
+"error.button.retry" = "حاول مرة أخرى";
+
+"error.sys.001" = "خطأ داخلي في الخادم. يرجى المحاولة مرة أخرى لاحقاً.";
+"error.sys.002" = "الخدمة غير متاحة حالياً. يرجى المحاولة مرة أخرى لاحقاً.";
+"error.sys.003" = "فشل الاتصال. يرجى التحقق من اتصالك بالإنترنت.";
+"error.sys.004" = "انتهت مهلة الطلب. يرجى المحاولة مرة أخرى.";
+"error.sys.010" = "حدث خطأ غير متوقع. يرجى الاتصال بالدعم الفني.";
+
+"error.auth.001" = "تم رفض الوصول. يرجى تسجيل الدخول مرة أخرى.";
+"error.auth.002" = "بريد إلكتروني أو كلمة مرور غير صحيحة. يرجى المحاولة مرة أخرى.";
+"error.auth.003" = "انتهت صلاحية جلستك. يرجى تسجيل الدخول مرة أخرى.";
+"error.auth.004" = "رمز المصادقة غير صالح. يرجى تسجيل الدخول مرة أخرى.";
+"error.auth.005" = "المصادقة مطلوبة. يرجى تسجيل الدخول للمتابعة.";
+"error.auth.006" = "حساب المستخدم غير موجود. يرجى التحقق من بياناتك.";
+"error.auth.007" = "الوصول ممنوع. ليس لديك إذن لتنفيذ هذا الإجراء.";
+"error.auth.008" = "الحساب مقفل مؤقتاً. يرجى المحاولة مرة أخرى لاحقاً.";
+"error.auth.009" = "فشل تحديث الجلسة. يرجى تسجيل الدخول مرة أخرى.";
+"error.auth.010" = "رمز التحديث غير صالح. يرجى تسجيل الدخول مرة أخرى.";
+
+"error.user.001" = "المستخدم غير موجود. يرجى التحقق من المعلومات المقدمة.";
+"error.user.002" = "يوجد بالفعل حساب بهذا البريد الإلكتروني.";
+"error.user.003" = "معلومات المستخدم غير صالحة. يرجى التحقق من إدخالك.";
+"error.user.004" = "فشل تحديث الملف الشخصي. يرجى المحاولة مرة أخرى.";
+"error.user.005" = "فشل إنشاء سجل الهوية. يرجى المحاولة مرة أخرى.";
+"error.user.006" = "فشل إنشاء ملف الأم الشخصي. يرجى المحاولة مرة أخرى.";
+"error.user.007" = "فشل إنشاء ملف الطبيب الشخصي. يرجى المحاولة مرة أخرى.";
+"error.user.008" = "فشل إنشاء حساب المستخدم. يرجى المحاولة مرة أخرى.";
+"error.user.009" = "فشل تحميل الملف. يرجى المحاولة مرة أخرى.";
+"error.user.010" = "نوع ملف غير صالح. يرجى اختيار ملف صورة صالح.";
+
+"error.val.001" = "يرجى التحقق من إدخالك والمحاولة مرة أخرى.";
+"error.val.002" = "يرجى إدخال عنوان بريد إلكتروني صالح.";
+"error.val.003" = "كلمة المرور ضعيفة جداً. يرجى استخدام كلمة مرور أقوى.";
+"error.val.004" = "يرجى ملء جميع الحقول المطلوبة.";
+"error.val.005" = "بيانات غير صالحة. يرجى التحقق من إدخالك.";
+"error.val.006" = "هذه المعلومات موجودة بالفعل. يرجى استخدام تفاصيل مختلفة.";
+"error.val.007" = "يرجى إدخال رقم هاتف صالح.";
+
+"error.ecom.001" = "المنتج غير موجود. ربما تم حذفه أو لم يعد متاحاً.";
+"error.ecom.002" = "الفئة غير موجودة. يرجى تصفح فئات أخرى.";
+"error.ecom.003" = "نوع المنتج غير موجود. يرجى اختيار خيار مختلف.";
+"error.ecom.004" = "البائع غير موجود. قد لا يكون هذا المتجر متاحاً بعد الآن.";
+"error.ecom.005" = "المخزون غير كافٍ. يرجى تقليل الكمية أو المحاولة مرة أخرى لاحقاً.";
+"error.ecom.006" = "معلومات السعر غير صالحة. يرجى التحديث والمحاولة مرة أخرى.";
+"error.ecom.007" = "المنتج موجود بالفعل بهذه المعلومات.";
+"error.ecom.008" = "الفئة موجودة بالفعل بهذا الاسم.";
+"error.ecom.009" = "العرض الخاص غير موجود. ربما انتهت صلاحيته.";
+
+"error.cart.001" = "عربة التسوق غير موجودة. يرجى التحديث والمحاولة مرة أخرى.";
+"error.cart.002" = "العنصر غير موجود في السلة. ربما تم حذفه.";
+"error.cart.003" = "كمية غير صالحة. يرجى إدخال رقم صالح.";
+"error.cart.004" = "فشل تحديث السلة. يرجى المحاولة مرة أخرى.";
+"error.cart.005" = "فشل حذف العنصر من السلة. يرجى المحاولة مرة أخرى.";
+"error.cart.006" = "فشل مسح السلة. يرجى المحاولة مرة أخرى.";
+
+"error.order.001" = "الطلب غير موجود. يرجى التحقق من تاريخ طلباتك.";
+"error.order.002" = "حالة الطلب غير صالحة. يرجى الاتصال بالدعم الفني.";
+"error.order.003" = "فشل إنشاء الطلب. يرجى المحاولة مرة أخرى.";
+"error.order.004" = "فشل تحديث الطلب. يرجى الاتصال بالدعم الفني.";
+"error.order.005" = "تم إلغاء الطلب بالفعل ولا يمكن تعديله.";
+
+"error.pay.001" = "معلومات الدفع غير موجودة. يرجى المحاولة مرة أخرى.";
+"error.pay.002" = "فشل الدفع. يرجى التحقق من طريقة الدفع والمحاولة مرة أخرى.";
+"error.pay.003" = "طريقة دفع غير صالحة. يرجى اختيار خيار دفع مختلف.";
+"error.pay.004" = "فشل المعاملة. يرجى المحاولة مرة أخرى أو الاتصال بالبنك.";
+"error.pay.005" = "تمت معالجة الدفع بالفعل لهذا الطلب.";

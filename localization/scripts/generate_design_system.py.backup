@@ -1,0 +1,550 @@
+#!/usr/bin/env python3
+"""
+Design System Generator - Colors and Icons
+Generates comprehensive design system files from design_tokens.json:
+
+1. Kotlin DeferredColor and DeferredIc    color_extension = f'''pack    icon_extension = f'''package com.evelolvetech.momproj.shared.extensions
+
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.*
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.graphics.vector.ImageVector
+import com.evelolvetech.momproj.shared.design.icon.DeferredIcon.evelolvetech.momproj.shared.extensions
+
+import androidx.compose.material3.ColorScheme
+import androidx.compose.ui.graphics.Color
+import com.evelolvetech.momproj.shared.design.color.DeferredColorasses (shared)
+2. Android Compose extensions with MaterialTheme integration
+3. iOS Asset Catalog colors + Swift extensions
+4. Cross-platform DesignSystem object
+"""
+
+import json
+import os
+import re
+
+
+def load_design_tokens():
+    """Load design tokens from JSON file"""
+    script_dir = os.path.dirname(os.path.abspath(__file__))
+    json_path = os.path.join(script_dir, '..', 'design_tokens.json')
+    
+    with open(json_path, 'r', encoding='utf-8') as f:
+        return json.load(f)
+
+
+def generate_deferred_classes():
+    """Generate DeferredColor, DeferredIcon, and DeferredText sealed classes"""
+    
+    deferred_color = '''package com.evelolvetech.momproj.shared.design.color
+
+sealed class DeferredColor {
+    data class Resource(val name: String) : DeferredColor()
+    data class Hex(val value: String) : DeferredColor()
+    data class ARGB(val alpha: Int, val red: Int, val green: Int, val blue: Int) : DeferredColor()
+    
+    companion object {
+        fun resource(name: String): DeferredColor = Resource(name)
+        fun hex(value: String): DeferredColor = Hex(value)
+        fun argb(alpha: Int, red: Int, green: Int, blue: Int): DeferredColor = ARGB(alpha, red, green, blue)
+    }
+}
+'''
+    
+    deferred_icon = '''package com.evelolvetech.momproj.shared.design.icon
+
+sealed class DeferredIcon {
+    data class Resource(val name: String) : DeferredIcon()
+    data class SystemIcon(val systemName: String) : DeferredIcon()
+    
+    companion object {
+        fun resource(name: String): DeferredIcon = Resource(name)
+        fun systemIcon(systemName: String): DeferredIcon = SystemIcon(systemName)
+    }
+}
+'''
+    
+    deferred_text = '''package com.evelolvetech.momproj.shared.design.text
+
+sealed class DeferredText {
+    data class Resource(val key: String) : DeferredText()
+    data class Text(val text: String) : DeferredText()
+    data class Formatted(val key: String, val args: List<Any>) : DeferredText()
+    
+    companion object {
+        fun resource(key: String): DeferredText = Resource(key)
+        fun text(text: String): DeferredText = Text(text)
+        fun formatted(key: String, vararg args: Any): DeferredText = Formatted(key, args.toList())
+    }
+}
+'''
+    
+    return deferred_color, deferred_icon, deferred_text
+
+
+def generate_design_system_object(tokens):
+    """Generate centralized DesignSystem object with all colors and icons"""
+    
+    colors_section = []
+    icons_section = []
+    
+    # Generate colors from all categories
+    all_colors = {}
+    for category in tokens['colors'].values():
+        all_colors.update(category)
+    
+    for color_key, hex_value in all_colors.items():
+        kotlin_name = to_pascal_case(color_key.replace('.', '_'))
+        colors_section.append(f'        val {kotlin_name} = DeferredColor.hex("{hex_value}")')
+    
+    # Generate icons from all categories  
+    all_icons = {}
+    for category in tokens['icons'].values():
+        all_icons.update(category)
+    
+    for icon_key in all_icons.keys():
+        kotlin_name = to_pascal_case(icon_key.replace('.', '_'))
+        icons_section.append(f'        val {kotlin_name} = DeferredIcon.resource("{icon_key}")')
+    
+    design_system = f'''package com.evelolvetech.momproj.shared.design
+
+import com.evelolvetech.momproj.shared.design.color.DeferredColor
+import com.evelolvetech.momproj.shared.design.icon.DeferredIcon
+
+object DesignSystem {{
+    
+    object Colors {{
+{chr(10).join(colors_section)}
+    }}
+    
+    object Icons {{
+{chr(10).join(icons_section)}
+    }}
+    
+    object ErrorIcons {{
+        val SystemError = DeferredIcon.resource("ic_system_error")
+        val NetworkError = DeferredIcon.resource("ic_network_error")
+        val ServerError = DeferredIcon.resource("ic_server_error")
+        val AuthError = DeferredIcon.resource("ic_auth_error")
+        val UnauthorizedError = DeferredIcon.resource("ic_unauthorized_error")
+        val TokenExpired = DeferredIcon.resource("ic_token_expired")
+        val UserError = DeferredIcon.resource("ic_user_error")
+        val ProfileError = DeferredIcon.resource("ic_profile_error")
+        val ValidationError = DeferredIcon.resource("ic_validation_error")
+        val InvalidEmail = DeferredIcon.resource("ic_invalid_email")
+        val InvalidPassword = DeferredIcon.resource("ic_invalid_password")
+        val RequiredField = DeferredIcon.resource("ic_required_field")
+        val EcommerceError = DeferredIcon.resource("ic_ecommerce_error")
+        val PaymentError = DeferredIcon.resource("ic_payment_error")
+        val OrderError = DeferredIcon.resource("ic_order_error")
+    }}
+}}
+'''
+    
+    return design_system
+
+
+def generate_android_extensions(tokens):
+    """Generate Android Compose extensions for colors, icons, and text"""
+    
+    color_extension = '''package com.evelolvetech.momproj.shared.extensions
+
+import androidx.compose.material3.ColorScheme
+import androidx.compose.ui.graphics.Color
+import com.evelolvetech.momproj.shared.design.color.DeferredColor
+import com.evelolvetech.momproj.shared.localization.getAndroidColor
+
+@androidx.compose.runtime.Composable
+fun DeferredColor.resolve(colorScheme: ColorScheme): Color {
+    return when (this) {
+        is DeferredColor.Resource -> getAndroidColor(name, colorScheme)
+        is DeferredColor.Hex -> {
+            Color(android.graphics.Color.parseColor(value))
+        }
+        is DeferredColor.ARGB -> {
+            Color(red / 255f, green / 255f, blue / 255f, alpha / 255f)
+        }
+    }
+}
+'''
+
+    icon_extension = '''package com.evelolvetech.momproj.shared.extensions
+
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.graphics.vector.ImageVector
+import com.evelolvetech.momproj.shared.design.icon.DeferredIcon
+import com.evelolvetech.momproj.shared.localization.getAndroidIconVector
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.Help
+
+@Composable
+fun DeferredIcon.resolve(): ImageVector {
+    return when (this) {
+        is DeferredIcon.Resource -> getAndroidIconVector(name)
+        is DeferredIcon.SystemIcon -> Icons.AutoMirrored.Default.Help
+    }
+}
+'''
+    
+    text_extension = '''package com.evelolvetech.momproj.shared.extensions
+
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.res.stringResource
+import com.evelolvetech.momproj.shared.design.text.DeferredText
+import com.evelolvetech.momproj.shared.localization.getAndroidStringResourceId
+
+@Composable
+fun DeferredText.resolve(): String {
+    return when (this) {
+        is DeferredText.Resource -> {
+            val resourceId = getAndroidStringResourceId(key)
+            stringResource(resourceId)
+        }
+        is DeferredText.Text -> text
+        is DeferredText.Formatted -> {
+            val resourceId = getAndroidStringResourceId(key)
+            stringResource(resourceId, *args.toTypedArray())
+        }
+    }
+}
+'''
+    
+    return color_extension, icon_extension, text_extension
+
+
+def generate_ios_extensions(tokens):
+    """Generate separate iOS Swift extensions for colors, icons, and text"""
+    
+    # Generate color mappings
+    color_mappings = []
+    all_colors = {}
+    for category in tokens['colors'].values():
+        all_colors.update(category)
+    
+    for color_key, hex_value in all_colors.items():
+        color_mappings.append(f'    case "{color_key}": return Color(hex: "{hex_value}")')
+    
+    # Generate separate color extension
+    swift_color_extension = f'''// Auto-generated iOS Color Extensions
+// Do not edit manually - regenerate using generate_design_system.py
+
+import Foundation
+import SwiftUI
+import Shared
+
+extension DeferredColor {{
+    func resolve() -> Color {{
+        switch self {{
+        case let resource as DeferredColorResource:
+            return resolveColorResource(key: resource.name)
+        case let hex as DeferredColorHex:
+            return Color(hex: hex.value)
+        case let argb as DeferredColorARGB:
+            return Color(
+                red: Double(argb.red) / 255.0,
+                green: Double(argb.green) / 255.0,
+                blue: Double(argb.blue) / 255.0,
+                opacity: Double(argb.alpha) / 255.0
+            )
+        default:
+            return .primary
+        }}
+    }}
+}}
+
+private func resolveColorResource(key: String) -> Color {{
+    switch key {{
+{chr(10).join(color_mappings)}
+    default:
+        return .primary
+    }}
+}}
+
+// Color hex utility
+extension Color {{
+    init(hex: String) {{
+        var hexSanitized = hex.trimmingCharacters(in: .whitespacesAndNewlines)
+        if hexSanitized.hasPrefix("#") {{
+            hexSanitized.removeFirst()
+        }}
+        
+        var rgb: UInt64 = 0
+        Scanner(string: hexSanitized).scanHexInt64(&rgb)
+        
+        let length = hexSanitized.count
+        if length == 6 {{
+            let r = Double((rgb & 0xFF0000) >> 16) / 255.0
+            let g = Double((rgb & 0x00FF00) >> 8) / 255.0
+            let b = Double(rgb & 0x0000FF) / 255.0
+            self.init(red: r, green: g, blue: b, opacity: 1.0)
+        }} else {{
+            self.init(red: 0, green: 0, blue: 0, opacity: 1)
+        }}
+    }}
+}}
+'''
+    
+    # Generate icon mappings
+    icon_mappings = []
+    all_icons = {}
+    for category in tokens['icons'].values():
+        all_icons.update(category)
+    
+    for icon_key, icon_data in all_icons.items():
+        ios_icon = icon_data['ios']
+        icon_mappings.append(f'    case "{icon_key}": return "{ios_icon}"')
+    
+    # Generate separate icon extension
+    swift_icon_extension = f'''// Auto-generated iOS Icon Extensions
+// Do not edit manually - regenerate using generate_design_system.py
+
+import Foundation
+import SwiftUI
+import Shared
+
+extension DeferredIcon {{
+    func resolve() -> String {{
+        switch self {{
+        case let resource as DeferredIconResource:
+            return resolveIconResource(key: resource.name)
+        case let system as DeferredIconSystemIcon:
+            return system.systemName
+        default:
+            return "questionmark.circle"
+        }}
+    }}
+}}
+
+private func resolveIconResource(key: String) -> String {{
+    switch key {{
+{chr(10).join(icon_mappings)}
+    default:
+        return "questionmark.circle"
+    }}
+}}
+'''
+    
+    # Generate DeferredText extension
+    swift_text_extension = '''// Auto-generated iOS Text Extensions
+// Do not edit manually - regenerate using generate_design_system.py
+
+import Foundation
+import SwiftUI
+import Shared
+
+extension DeferredText {
+    func resolve() -> String {
+        switch self {
+        case let resource as DeferredTextResource:
+            return resolveTextResource(key: resource.key)
+        case let text as DeferredTextText:
+            return text.text
+        case let formatted as DeferredTextFormatted:
+            return resolveFormattedText(key: formatted.key, args: formatted.args)
+        default:
+            return ""
+        }
+    }
+}
+
+private func resolveTextResource(key: String) -> String {
+    // Try to get localized string from bundle
+    let localizedString = NSLocalizedString(key, comment: "")
+    
+    // If no localization found, return the key itself as fallback
+    return localizedString != key ? localizedString : key
+}
+
+private func resolveFormattedText(key: String, args: [Any]) -> String {
+    let format = resolveTextResource(key: key)
+    
+    // Simple string formatting - convert args to strings and replace placeholders
+    var result = format
+    for (index, arg) in args.enumerated() {
+        let placeholder = "%\\(index + 1)$@"
+        result = result.replacingOccurrences(of: placeholder, with: "\\(arg)", options: .regularExpression)
+    }
+    
+    return result
+}
+'''
+    
+    return swift_color_extension, swift_icon_extension, swift_text_extension
+
+
+def generate_ios_asset_catalog(tokens):
+    """Generate iOS Asset Catalog color sets"""
+    
+    color_sets = {}
+    all_colors = {}
+    for category in tokens['colors'].values():
+        all_colors.update(category)
+    
+    light_colors = tokens['colors']['material_design']
+    dark_colors = tokens['colors']['dark_theme']
+    
+    # Only generate asset catalog for Material Design colors that have dark variants
+    for color_key in light_colors.keys():
+        if color_key in dark_colors:
+            light_hex = light_colors[color_key]
+            dark_hex = dark_colors[color_key]
+            
+            color_sets[color_key] = {
+                "info": {
+                    "author": "xcode",
+                    "version": 1
+                },
+                "colors": [
+                    {
+                        "color": {
+                            "color-space": "srgb",
+                            "components": {
+                                "red": str(int(light_hex[1:3], 16) / 255.0)[:6],
+                                "green": str(int(light_hex[3:5], 16) / 255.0)[:6], 
+                                "blue": str(int(light_hex[5:7], 16) / 255.0)[:6],
+                                "alpha": "1.000"
+                            }
+                        },
+                        "idiom": "universal"
+                    },
+                    {
+                        "appearances": [
+                            {
+                                "appearance": "luminosity",
+                                "value": "dark"
+                            }
+                        ],
+                        "color": {
+                            "color-space": "srgb", 
+                            "components": {
+                                "red": str(int(dark_hex[1:3], 16) / 255.0)[:6],
+                                "green": str(int(dark_hex[3:5], 16) / 255.0)[:6],
+                                "blue": str(int(dark_hex[5:7], 16) / 255.0)[:6],
+                                "alpha": "1.000"
+                            }
+                        },
+                        "idiom": "universal"
+                    }
+                ]
+            }
+    
+    return color_sets
+
+
+def to_pascal_case(snake_str):
+    """Convert snake_case to PascalCase"""
+    components = snake_str.split('_')
+    return ''.join(word.capitalize() for word in components)
+
+
+def to_camel_case(snake_str):
+    """Convert snake_case to camelCase"""
+    components = snake_str.split('_')
+    return components[0] + ''.join(word.capitalize() for word in components[1:])
+
+
+def main():
+    """Generate complete design system"""
+    print("🎨 Generating comprehensive design system...")
+    
+    # Load design tokens
+    tokens = load_design_tokens()
+    
+    # Setup paths
+    script_dir = os.path.dirname(os.path.abspath(__file__))
+    project_root = os.path.dirname(os.path.dirname(script_dir))
+    
+    # Generate shared classes
+    deferred_color, deferred_icon, deferred_text = generate_deferred_classes()
+    design_system = generate_design_system_object(tokens)
+    
+    # Generate Android extensions
+    android_color_ext, android_icon_ext, android_text_ext = generate_android_extensions(tokens)
+    
+    # Generate iOS extensions
+    ios_color_ext, ios_icon_ext, ios_text_ext = generate_ios_extensions(tokens)
+    
+    # Generate iOS Asset Catalog
+    ios_color_sets = generate_ios_asset_catalog(tokens)
+    
+    # Write shared files
+    shared_color_dir = os.path.join(project_root, 'shared', 'src', 'commonMain', 'kotlin', 'com', 'evelolvetech', 'momproj', 'shared', 'design', 'color')
+    shared_icon_dir = os.path.join(project_root, 'shared', 'src', 'commonMain', 'kotlin', 'com', 'evelolvetech', 'momproj', 'shared', 'design', 'icon')
+    shared_text_dir = os.path.join(project_root, 'shared', 'src', 'commonMain', 'kotlin', 'com', 'evelolvetech', 'momproj', 'shared', 'design', 'text')
+    shared_design_dir = os.path.join(project_root, 'shared', 'src', 'commonMain', 'kotlin', 'com', 'evelolvetech', 'momproj', 'shared', 'design')
+    
+    os.makedirs(shared_color_dir, exist_ok=True)
+    os.makedirs(shared_icon_dir, exist_ok=True)
+    os.makedirs(shared_text_dir, exist_ok=True) 
+    os.makedirs(shared_design_dir, exist_ok=True)
+    
+    with open(os.path.join(shared_color_dir, 'DeferredColor.kt'), 'w') as f:
+        f.write(deferred_color)
+    
+    with open(os.path.join(shared_icon_dir, 'DeferredIcon.kt'), 'w') as f:
+        f.write(deferred_icon)
+    
+    with open(os.path.join(shared_text_dir, 'DeferredText.kt'), 'w') as f:
+        f.write(deferred_text)
+    
+    with open(os.path.join(shared_design_dir, 'DesignSystem.kt'), 'w') as f:
+        f.write(design_system)
+    
+    # Write Android extensions
+    android_ext_dir = os.path.join(project_root, 'composeApp', 'src', 'androidMain', 'kotlin', 'com', 'evelolvetech', 'momproj', 'shared', 'extensions')
+    os.makedirs(android_ext_dir, exist_ok=True)
+    
+    with open(os.path.join(android_ext_dir, 'DeferredColorExtensions.kt'), 'w') as f:
+        f.write(android_color_ext)
+    
+    with open(os.path.join(android_ext_dir, 'DeferredIconExtensions.kt'), 'w') as f:
+        f.write(android_icon_ext)
+    
+    with open(os.path.join(android_ext_dir, 'DeferredTextExtensions.kt'), 'w') as f:
+        f.write(android_text_ext)
+    
+    # Write iOS extensions
+    ios_ext_dir = os.path.join(project_root, 'iosApp', 'iosApp', 'shared', 'extensions')
+    os.makedirs(ios_ext_dir, exist_ok=True)
+    
+    with open(os.path.join(ios_ext_dir, 'DeferredColor+Resolve.swift'), 'w') as f:
+        f.write(ios_color_ext)
+    
+    with open(os.path.join(ios_ext_dir, 'DeferredIcon+Resolve.swift'), 'w') as f:
+        f.write(ios_icon_ext)
+    
+    with open(os.path.join(ios_ext_dir, 'DeferredText+Resolve.swift'), 'w') as f:
+        f.write(ios_text_ext)
+    
+    # Write iOS Asset Catalog
+    ios_assets_dir = os.path.join(project_root, 'iosApp', 'iosApp', 'Assets.xcassets', 'Colors')
+    os.makedirs(ios_assets_dir, exist_ok=True)
+    
+    for color_name, color_data in ios_color_sets.items():
+        color_dir = os.path.join(ios_assets_dir, f'{color_name}.colorset')
+        os.makedirs(color_dir, exist_ok=True)
+        
+        with open(os.path.join(color_dir, 'Contents.json'), 'w') as f:
+            json.dump(color_data, f, indent=2)
+    
+    # Count generated items
+    total_colors = sum(len(category) for category in tokens['colors'].values())
+    total_icons = sum(len(category) for category in tokens['icons'].values())
+    
+    print(f"✅ Generated comprehensive design system:")
+    print(f"   📱 Shared:")
+    print(f"      - DeferredColor.kt (3 variants)")
+    print(f"      - DeferredIcon.kt (2 variants)")
+    print(f"      - DesignSystem.kt ({total_colors} colors, {total_icons} icons)")
+    print(f"   🤖 Android:")
+    print(f"      - DeferredColorExtensions.kt (MaterialTheme integration)")
+    print(f"      - DeferredIconExtensions.kt (Material Icons)")
+    print(f"   🍎 iOS:")
+    print(f"      - DeferredColor+Resolve.swift (Color resolution + hex utility)")
+    print(f"      - DeferredIcon+Resolve.swift (SF Symbols mapping)")
+    print(f"      - Asset Catalog ({len(ios_color_sets)} color sets with dark mode)")
+    print(f"🎯 Total: {total_colors} colors, {total_icons} icons across platforms")
+
+
+if __name__ == '__main__':
+    main()

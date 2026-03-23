@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Global Error Handling - Sequence Diagram</title>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.4/dist/mermaid.min.js"></script>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #f8f9fa;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #2c3e50;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 10px;
+        }
+        h2 {
+            color: #34495e;
+            margin-top: 40px;
+        }
+        h3 {
+            color: #7f8c8d;
+        }
+        .mermaid {
+            text-align: center;
+            margin: 30px 0;
+        }
+        .code-block {
+            background: #f4f4f4;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            padding: 15px;
+            margin: 15px 0;
+            font-family: 'Monaco', 'Courier New', monospace;
+            font-size: 14px;
+        }
+        .problem {
+            background: #ffebee;
+            border-left: 4px solid #f44336;
+            padding: 15px;
+            margin: 15px 0;
+        }
+        .solution {
+            background: #e8f5e8;
+            border-left: 4px solid #4caf50;
+            padding: 15px;
+            margin: 15px 0;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+        th {
+            background: #f2f2f2;
+            font-weight: bold;
+        }
+        .highlight-current {
+            background: #ffcccc;
+            color: #d32f2f;
+            font-weight: bold;
+        }
+        .highlight-target {
+            background: #ccffcc;
+            color: #388e3c;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔄 Global Error Handling - Sequence Diagram</h1>
+        
+        <h2>📊 Current Implementation Flow</h2>
+        <div class="mermaid">
+sequenceDiagram
+    participant API as "API/Repository"
+    participant VM as "ViewModel" 
+    participant GEM as "GlobalErrorManager"
+    participant GEVM as "GlobalErrorViewModel"
+    participant ECM as "ErrorCodeMapper"
+    participant DT as "DeferredText"
+    participant UI as "GlobalErrorBottomSheet"
+    participant Res as "Resource System"
+    participant RetryCtx as "Retry Context"
+    
+    Note over API,RetryCtx: API Call with Error Handling
+    API->>VM: HTTP 400/500 Error Response + ErrorCode
+    alt 401 Authentication Error (Preserved)
+        API->>VM: HTTP 401 Error
+        VM->>VM: Handle 401 (Existing Flow)
+        Note over VM: 401 flows unchanged - redirect to login
+    else Other Error Codes (400, 500, etc.)
+        VM->>RetryCtx: Store retry context (API call, params)
+        VM->>GEM: globalErrorManager.showError(errorCode, retryContext)
+    end
+    
+    Note over GEM,ECM: Specific Error Code Processing
+    GEM->>GEVM: globalErrorViewModel.showError(errorCode, retryContext)
+    GEVM->>ECM: getSpecificErrorString(errorCode)
+    ECM-->>GEVM: "ECOM_002" → "error.ecom.002.message"
+    ECM->>ECM: isRetriable(errorCode) → true/false
+    GEVM->>GEVM: createSpecificDeferredText("error.ecom.002.message")
+    
+    Note over GEVM,UI: Global State Update (All Screens)
+    GEVM-->>UI: uiState.isVisible = true (GLOBALLY)
+    GEVM-->>UI: uiState.errorCode = "ECOM_002"
+    GEVM-->>UI: uiState.message = DeferredText.resource("error.ecom.002.message")
+    GEVM-->>UI: uiState.isRetriable = true
+    GEVM-->>UI: uiState.retryContext = originalAPICall
+    
+    Note over UI,Res: ✅ Platform-Specific Resolution
+    UI->>DT: deferredText.resolve() - EXTENSION
+    alt Android Platform
+        DT->>Res: getAndroidStringResource("error.ecom.002.message")
+        Res-->>DT: "Product not found" / "المنتج غير موجود"
+    else iOS Platform
+        DT->>Res: NSLocalizedString("error.ecom.002.message")
+        Res-->>DT: "Product not found" / "المنتج غير موجود"
+    end
+    DT-->>UI: Localized Specific Error Message
+    
+    Note over UI,RetryCtx: User Interaction with Retry
+    alt User clicks Retry (if retriable)
+        UI->>GEVM: handleEvent(RetryClicked)
+        GEVM->>RetryCtx: getStoredApiCall()
+        RetryCtx->>API: Re-invoke SAME original API call
+        GEVM-->>UI: updateState(isVisible = false)
+        Note over API,RetryCtx: Retry triggers exact same API
+    else User clicks Dismiss
+        UI->>GEVM: handleEvent(DismissClicked)
+        GEVM-->>UI: updateState(isVisible = false)
+        GEVM->>RetryCtx: clearRetryContext()
+    end
+        </div>
+        
+        <h2>📋 Error Code Categories</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Category</th>
+                    <th>Error Codes</th>
+                    <th>Icon</th>
+                    <th>Color</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>SYSTEM</strong></td>
+                    <td>SYS_001 - SYS_010</td>
+                    <td><code>gear.badge.xmark</code></td>
+                    <td><code>error_system_color</code></td>
+                </tr>
+                <tr>
+                    <td><strong>AUTHENTICATION</strong></td>
+                    <td>AUTH_001 - AUTH_010</td>
+                    <td><code>lock.slash</code></td>
+                    <td><code>error_auth_color</code></td>
+                </tr>
+                <tr>
+                    <td><strong>USER MANAGEMENT</strong></td>
+                    <td>USER_001 - USER_010</td>
+                    <td><code>person.crop.circle.badge.xmark</code></td>
+                    <td><code>error_user_color</code></td>
+                </tr>
+                <tr>
+                    <td><strong>VALIDATION</strong></td>
+                    <td>VAL_001 - VAL_010</td>
+                    <td><code>exclamationmark.triangle</code></td>
+                    <td><code>error_validation_color</code></td>
+                </tr>
+                <tr>
+                    <td><strong>ECOMMERCE</strong></td>
+                    <td>ECOM_001 - ECOM_010</td>
+                    <td><code>cart.badge.minus</code></td>
+                    <td><code>error_ecommerce_color</code></td>
+                </tr>
+                <tr>
+                    <td><strong>SHOPPING CART</strong></td>
+                    <td>CART_001 - CART_010</td>
+                    <td><code>cart.fill.badge.minus</code></td>
+                    <td><code>error_cart_color</code></td>
+                </tr>
+                <tr>
+                    <td><strong>ORDER MANAGEMENT</strong></td>
+                    <td>ORDER_001 - ORDER_010</td>
+                    <td><code>doc.text.fill.badge.ellipsis</code></td>
+                    <td><code>error_order_color</code></td>
+                </tr>
+                <tr>
+                    <td><strong>PAYMENT</strong></td>
+                    <td>PAY_001 - PAY_010</td>
+                    <td><code>creditcard.trianglebadge.exclamationmark</code></td>
+                    <td><code>error_payment_color</code></td>
+                </tr>
+            </tbody>
+        </table>
+        
+        <h2>🏗️ Key Components</h2>
+        
+        <h3>1. GlobalErrorManager (Injectable Service)</h3>
+        <div class="code-block">
+class GlobalErrorManager(
+    private val globalErrorViewModel: GlobalErrorViewModel
+) {
+    suspend fun showError(errorCode: String) {
+        globalErrorViewModel.showError(errorCode)
+    }
+}
+        </div>
+        
+        <h3>2. GlobalErrorViewModel (MVI Pattern)</h3>
+        <div class="code-block">
+class GlobalErrorViewModel(
+    private val globalErrorUseCase: GlobalErrorUseCase
+) : BaseViewModel&lt;GlobalErrorUiState, GlobalErrorEffect, GlobalErrorEvent&gt;
+        </div>
+        
+        <h3>3. DeferredText System</h3>
+        <div class="code-block">
+sealed class DeferredText {
+    data class Resource(val key: String) : DeferredText()
+    data class Plain(val text: String) : DeferredText()
+    data class Formatted(val key: String, val args: List&lt;Any&gt;) : DeferredText()
+}
+        </div>
+        
+        <h3>4. Cross-Platform Resolution</h3>
+        
+        <h4>Android (Target):</h4>
+        <div class="code-block">
+@Composable
+fun DeferredText.resolve(): String {
+    return when (this) {
+        is DeferredText.Resource -> getAndroidStringResource(key)
+        is DeferredText.Plain -> text
+        is DeferredText.Formatted -> stringResource(getAndroidStringResourceId(key), *args.toTypedArray())
+    }
+}
+        </div>
+        
+        <h4>iOS (Target):</h4>
+        <div class="code-block">
+extension DeferredText {
+    func resolve() -> String {
+        switch self {
+        case let resource as DeferredTextResource:
+            return NSLocalizedString(resource.key, comment: "")
+        case let plain as DeferredTextPlain:
+            return plain.text
+        case let formatted as DeferredTextFormatted:
+            return String(format: NSLocalizedString(formatted.key, comment: ""), formatted.args)
+        }
+    }
+}
+        </div>
+        
+        <h2>🚨 Current Issues to Fix</h2>
+        
+        <div class="problem">
+            <h3>❌ Problem: Local Resolution Functions</h3>
+            <p>The <code>GlobalErrorBottomSheet.kt</code> currently uses local resolver functions instead of the proper <code>DeferredText.resolve()</code> extensions:</p>
+            
+            <div class="code-block">
+// CURRENT (Wrong)
+@Composable
+private fun resolveDeferredText(deferredText: DeferredText): String {
+    return when (deferredText) {
+        is DeferredText.Resource -> {
+            when (deferredText.key) {
+                "error.category.system" -> stringResource(R.string.error_category_system)
+                // ... hardcoded mappings
+            }
+        }
+        // ...
+    }
+}
+            </div>
+        </div>
+        
+        <div class="solution">
+            <h3>✅ Solution: Use Extension Functions</h3>
+            <div class="code-block">
+// TARGET (Correct)
+@Composable
+fun GlobalErrorBottomSheet() {
+    val resolvedTitle = uiState.title.resolve()
+    val resolvedMessage = uiState.message.resolve()
+    val resolvedIcon = uiState.icon.resolve()
+    val resolvedColor = uiState.iconColor.resolve()
+}
+            </div>
+            
+            <p><strong>This ensures:</strong></p>
+            <ul>
+                <li>✅ Consistent cross-platform behavior</li>
+                <li>✅ Proper integration with localization system</li>
+                <li>✅ Single source of truth for resource resolution</li>
+                <li>✅ Maintainable and scalable error handling</li>
+            </ul>
+        </div>
+    </div>
+    
+    <script>
+        mermaid.initialize({
+            startOnLoad: true,
+            theme: 'default',
+            themeVariables: {
+                primaryColor: '#3498db',
+                primaryTextColor: '#2c3e50',
+                primaryBorderColor: '#2980b9',
+                lineColor: '#34495e',
+                secondaryColor: '#ecf0f1',
+                tertiaryColor: '#f8f9fa'
+            }
+        });
+    </script>
+</body>
+</html>

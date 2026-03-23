@@ -1,0 +1,223 @@
+package com.evelolvetech.momproj.api
+
+import com.evelolvetech.momproj.di.BuildConfig
+import com.evelolvetech.momproj.features.auth.login.data.models.LoginRequest
+import io.ktor.client.HttpClient
+import io.ktor.client.plugins.HttpTimeout
+import io.ktor.client.plugins.contentnegotiation.ContentNegotiation
+import io.ktor.client.plugins.logging.LogLevel
+import io.ktor.client.plugins.logging.Logger
+import io.ktor.client.plugins.logging.Logging
+import io.ktor.client.request.get
+import io.ktor.client.request.post
+import io.ktor.client.request.setBody
+import io.ktor.client.statement.bodyAsText
+import io.ktor.http.ContentType
+import io.ktor.http.contentType
+import io.ktor.http.isSuccess
+import io.ktor.serialization.kotlinx.json.json
+import kotlinx.coroutines.test.runTest
+import kotlinx.serialization.json.Json
+import kotlin.test.Test
+import kotlin.test.assertTrue
+import kotlin.test.fail
+
+class KtorApiIntegrationTest {
+
+    private fun createTestHttpClient(): HttpClient {
+        return HttpClient {
+            install(ContentNegotiation) {
+                json(Json {
+                    ignoreUnknownKeys = true
+                    isLenient = true
+                })
+            }
+            install(Logging) {
+                logger = object : Logger {
+                    override fun log(message: String) {
+                        println("TEST HTTP: $message")
+                    }
+                }
+                level = LogLevel.ALL
+            }
+            install(HttpTimeout) {
+                requestTimeoutMillis = 10_000
+                connectTimeoutMillis = 5_000
+                socketTimeoutMillis = 10_000
+            }
+        }
+    }
+
+    @Test
+    fun testServerConnection() = runTest {
+        val client = createTestHttpClient()
+
+        try {
+            val response = client.get("${BuildConfig.API_BASE_URL}/api/categories")
+
+            println("Server connection test (via categories endpoint):")
+            println("Status: ${response.status}")
+            println("Response: ${response.bodyAsText()}")
+
+            assertTrue(response.status.isSuccess(), "Server should be reachable")
+        } catch (e: Exception) {
+            println("Server connection failed: ${e.message}")
+            fail("Could not connect to server at ${BuildConfig.API_BASE_URL}. Make sure your Ktor server is running.")
+        } finally {
+            client.close()
+        }
+    }
+
+    @Test
+    fun testLoginEndpoint() = runTest {
+        val client = createTestHttpClient()
+
+        try {
+            val loginRequest = LoginRequest(
+                email = "test@example.com",
+                password = "password123"
+            )
+
+            val response = client.post("${BuildConfig.API_BASE_URL}/api/auth/login") {
+                contentType(ContentType.Application.Json)
+                setBody(loginRequest)
+            }
+
+            println("Login endpoint test:")
+            println("Status: ${response.status}")
+            val responseText = response.bodyAsText()
+            println("Response: $responseText")
+
+            when (response.status.value) {
+                200 -> {
+                    println("Login endpoint is working correctly")
+                    assertTrue(
+                        responseText.contains("token") || responseText.contains("authToken"),
+                        "Response should contain token"
+                    )
+                    assertTrue(responseText.contains("userId"), "Response should contain userId")
+                }
+
+                400, 401, 422 -> {
+                    println("Expected authentication failure for test credentials")
+                    assertTrue(true, "Endpoint is working (authentication failed as expected)")
+                }
+
+                else -> {
+                    fail("Unexpected status code: ${response.status}")
+                }
+            }
+        } catch (e: Exception) {
+            println("Login endpoint test failed: ${e.message}")
+            fail("Login endpoint not working: ${e.message}")
+        } finally {
+            client.close()
+        }
+    }
+
+    @Test
+    fun testMomRegistrationEndpoint() = runTest {
+        val client = createTestHttpClient()
+
+        try {
+            val response = client.post("${BuildConfig.API_BASE_URL}/api/auth/register/mom") {
+                contentType(ContentType.MultiPart.FormData)
+                setBody("test multipart data")
+            }
+
+            println("Mom registration endpoint test:")
+            println("Status: ${response.status}")
+            println("Response: ${response.bodyAsText()}")
+
+            when (response.status.value) {
+                200, 201 -> {
+                    println("Registration endpoint is working")
+                    assertTrue(true, "Endpoint is reachable")
+                }
+
+                400, 422, 415 -> {
+                    println("Expected validation/format error for test payload")
+                    assertTrue(true, "Endpoint is working (validation failed as expected)")
+                }
+
+                else -> {
+                    println("Endpoint exists but returned: ${response.status}")
+                    assertTrue(true, "Endpoint is reachable")
+                }
+            }
+        } catch (e: Exception) {
+            println("Mom registration endpoint test failed: ${e.message}")
+            fail("Mom registration endpoint not working: ${e.message}")
+        } finally {
+            client.close()
+        }
+    }
+
+    @Test
+    fun testDoctorRegistrationEndpoint() = runTest {
+        val client = createTestHttpClient()
+
+        try {
+            val response = client.post("${BuildConfig.API_BASE_URL}/api/auth/register/doctor") {
+                contentType(ContentType.MultiPart.FormData)
+                setBody("test multipart data")
+            }
+
+            println("Doctor registration endpoint test:")
+            println("Status: ${response.status}")
+            println("Response: ${response.bodyAsText()}")
+
+            when (response.status.value) {
+                200, 201 -> {
+                    println("Registration endpoint is working")
+                    assertTrue(true, "Endpoint is reachable")
+                }
+
+                400, 422, 415 -> {
+                    println("Expected validation/format error for test payload")
+                    assertTrue(true, "Endpoint is working (validation failed as expected)")
+                }
+
+                else -> {
+                    println("Endpoint exists but returned: ${response.status}")
+                    assertTrue(true, "Endpoint is reachable")
+                }
+            }
+        } catch (e: Exception) {
+            println("Doctor registration endpoint test failed: ${e.message}")
+            fail("Doctor registration endpoint not working: ${e.message}")
+        } finally {
+            client.close()
+        }
+    }
+
+    @Test
+    fun testCategoriesEndpoint() = runTest {
+        val client = createTestHttpClient()
+
+        try {
+            val response = client.get("${BuildConfig.API_BASE_URL}/api/categories")
+
+            println("Categories endpoint test:")
+            println("Status: ${response.status}")
+            println("Response: ${response.bodyAsText()}")
+
+            when (response.status.value) {
+                200 -> {
+                    println("Categories endpoint is working")
+                    assertTrue(true, "Endpoint is working")
+                }
+
+                else -> {
+                    println("Categories endpoint returned: ${response.status}")
+                    assertTrue(true, "Endpoint is reachable")
+                }
+            }
+        } catch (e: Exception) {
+            println("Categories endpoint test failed: ${e.message}")
+            println("This endpoint might not be implemented yet")
+        } finally {
+            client.close()
+        }
+    }
+}

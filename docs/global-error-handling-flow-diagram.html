@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Global Error Handling - Flow Diagram</title>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.4/dist/mermaid.min.js"></script>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #f8f9fa;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+        h1 {
+            color: #2c3e50;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 10px;
+        }
+        h2 {
+            color: #34495e;
+            margin-top: 40px;
+            border-left: 4px solid #3498db;
+            padding-left: 15px;
+        }
+        h3 {
+            color: #7f8c8d;
+        }
+        .mermaid {
+            text-align: center;
+            margin: 30px 0;
+            background: #fafafa;
+            border-radius: 8px;
+            padding: 20px;
+            border: 1px solid #e0e0e0;
+        }
+        .code-block {
+            background: #282c34;
+            color: #abb2bf;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 15px 0;
+            font-family: 'Monaco', 'Courier New', monospace;
+            font-size: 13px;
+            overflow-x: auto;
+            border: 1px solid #21252b;
+        }
+        .code-comment {
+            color: #5c6370;
+        }
+        .code-keyword {
+            color: #c678dd;
+        }
+        .code-string {
+            color: #98c379;
+        }
+        .code-function {
+            color: #61afef;
+        }
+        .section-divider {
+            margin: 50px 0;
+            border-top: 2px solid #e0e0e0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔄 Global Error Handling - Flow Diagram</h1>
+        <p><strong>Date:</strong> October 5, 2025 | <strong>Status:</strong> Production Implementation</p>
+        
+        <h2>🏗️ System Architecture Overview</h2>
+        <p>Complete flow from API error to global error bottom sheet display:</p>
+        <div class="mermaid">
+flowchart TD
+    A[Backend API Error] --> B[Repository]
+    B --> C[UseCase]
+    C --> D[ViewModel]
+    D --> E[GlobalErrorManager]
+    E --> F[ErrorCode Enum]
+    F --> G[ErrorCodeMapper]
+    G --> H[LocalizedString Enum]
+    H --> I{Platform}
+    I --> J[Android stringResource]
+    I --> K[iOS localized]
+    J --> L[GlobalErrorBottomSheet]
+    K --> L
+    L --> M[User sees error]
+        </div>
+        
+        <h2>�� Error Processing Pipeline</h2>
+        <p>How errors flow through the application layers:</p>
+        <div class="mermaid">
+flowchart LR
+    A[HTTP 400-500] --> B[ErrorResponse]
+    B --> C[errorCode String]
+    C --> D[ErrorCode Enum]
+    D --> E[mapToLocalizedString]
+    E --> F[LocalizedString Enum]
+    F --> G[Platform Resolution]
+    G --> H[Display]
+        </div>
+        
+        <h2>📱 Cross-Platform String Resolution</h2>
+        <p>LocalizedString enum resolves to platform-specific string resources:</p>
+        <div class="mermaid">
+flowchart TB
+    A[strings_master.csv] --> B[Generation Scripts]
+    B --> C[LocalizedString.kt Enum]
+    C --> D{Platform}
+    D --> E[Android]
+    D --> F[iOS]
+    E --> G[values/strings.xml]
+    E --> H[values-ar/strings.xml]
+    F --> I[en.lproj/Localizable.strings]
+    F --> J[ar.lproj/Localizable.strings]
+    G --> K[stringResource]
+    H --> K
+    I --> L[localized]
+    J --> L
+        </div>
+        
+        <h2>🎨 Icon & Color Resolution Flow</h2>
+        <p>LocalizedIcon and LocalizedColor enums resolve to platform-native icons and colors:</p>
+        <div class="mermaid">
+flowchart TB
+    A[design_tokens.json] --> B[Generation Scripts]
+    B --> C[LocalizedIcon.kt]
+    B --> D[LocalizedColor.kt]
+    C --> E{Platform}
+    D --> F{Platform}
+    E --> G[Android Mapper]
+    E --> H[iOS Extension]
+    F --> I[Android Mapper]
+    F --> J[iOS Extension]
+    G --> K[Material Icons]
+    H --> L[SF Symbols]
+    I --> M[Material Colors]
+    J --> N[SwiftUI Colors]
+        </div>
+        
+        <h2>🔧 Error Code System</h2>
+        <p>Standardized error codes across all features:</p>
+        <div class="mermaid">
+flowchart LR
+    A[ErrorCode Enum] --> B[SYS_001 to SYS_010]
+    A --> C[AUTH_001 to AUTH_010]
+    A --> D[USER_001 to USER_010]
+    A --> E[VAL_001 to VAL_007]
+    B --> F[System Errors]
+    C --> G[Auth Errors]
+    D --> H[User Errors]
+    E --> I[Validation Errors]
+        </div>
+        
+        <div class="section-divider"></div>
+        
+        <h2>💻 Implementation Examples</h2>
+        
+        <h3>Android Implementation (Kotlin + Compose)</h3>
+        <div class="code-block">
+<span class="code-comment">// ViewModel - Handle error with ErrorCode enum</span>
+<span class="code-keyword">class</span> <span class="code-function">LoginViewModel</span> {
+    <span class="code-keyword">fun</span> <span class="code-function">handleError</span>(error: Exception) {
+        <span class="code-comment">// Use ErrorCode enum instead of hardcoded strings</span>
+        <span class="code-keyword">val</span> errorCode = <span class="code-keyword">when</span> (error) {
+            <span class="code-keyword">is</span> AuthException -> ErrorCode.AUTH_002
+            <span class="code-keyword">is</span> NetworkException -> ErrorCode.SYS_001
+            <span class="code-keyword">else</span> -> ErrorCode.SYS_001
+        }
+        
+        <span class="code-comment">// Send effect with error code</span>
+        sendEffect(LoginEffect.ShowError(errorCode.code))
+    }
+}
+
+<span class="code-comment">// UI - GlobalErrorBottomSheet displays the error</span>
+@Composable
+<span class="code-keyword">fun</span> <span class="code-function">GlobalErrorBottomSheet</span>(
+    errorState: ErrorState?,
+    onDismiss: () -> Unit
+) {
+    <span class="code-keyword">val</span> errorMessage = errorState?.errorCode?.let { code ->
+        <span class="code-comment">// ErrorCodeMapper maps code to LocalizedString</span>
+        <span class="code-keyword">val</span> stringKey = ErrorCodeMapper.mapErrorCodeToStringResource(code)
+        stringResource(stringKey)
+    }
+    
+    ModalBottomSheet(onDismissRequest = onDismiss) {
+        Column {
+            Icon(
+                imageVector = uiState.icon.resolve(),
+                tint = uiState.iconColor.resolve(MaterialTheme.colorScheme)
+            )
+            Text(text = errorMessage ?: <span class="code-string">"Unknown error"</span>)
+        }
+    }
+}
+        </div>
+        
+        <h3>iOS Implementation (Swift + SwiftUI)</h3>
+        <div class="code-block">
+<span class="code-comment">// ViewModel Wrapper - Handle error with ErrorCode</span>
+<span class="code-keyword">class</span> <span class="code-function">LoginViewModelWrapper</span>: ObservableObject {
+    <span class="code-keyword">func</span> <span class="code-function">handleEffect</span>(_ effect: LoginEffect) {
+        <span class="code-keyword">if</span> <span class="code-keyword">let</span> errorEffect = effect <span class="code-keyword">as?</span> LoginEffect.ShowError {
+            <span class="code-comment">// errorEffect.errorCode is already ErrorCode enum value</span>
+            GlobalErrorManager.shared.showError(
+                errorCode: errorEffect.errorCode,
+                onDismiss: { }
+            )
+        }
+    }
+}
+
+<span class="code-comment">// UI - GlobalErrorBottomSheet displays the error</span>
+<span class="code-keyword">struct</span> <span class="code-function">GlobalErrorBottomSheet</span>: View {
+    <span class="code-keyword">let</span> errorState: ErrorState?
+    <span class="code-keyword">let</span> onDismiss: () -> Void
+    
+    <span class="code-keyword">var</span> body: <span class="code-keyword">some</span> View {
+        VStack {
+            Image(systemName: errorState?.icon.resolveSystemName() ?? <span class="code-string">"exclamationmark.circle"</span>)
+                .foregroundColor(errorState?.iconColor.resolveColor())
+            
+            <span class="code-comment">// LocalizedString enum with .localized extension</span>
+            Text(errorState?.message.localized ?? <span class="code-string">"Unknown error"</span>)
+        }
+    }
+}
+        </div>
+        
+        <h3>Shared ErrorCode Enum (Kotlin)</h3>
+        <div class="code-block">
+<span class="code-comment">// shared/src/commonMain/kotlin/.../ErrorCode.kt</span>
+<span class="code-keyword">enum class</span> <span class="code-function">ErrorCode</span>(<span class="code-keyword">val</span> code: String) {
+    <span class="code-comment">// System Errors (SYS_001 - SYS_010)</span>
+    SYS_001(<span class="code-string">"SYS_001"</span>), <span class="code-comment">// Internal Server Error</span>
+    SYS_002(<span class="code-string">"SYS_002"</span>), <span class="code-comment">// Service Unavailable</span>
+    SYS_003(<span class="code-string">"SYS_003"</span>), <span class="code-comment">// Network Error</span>
+    
+    <span class="code-comment">// Authentication Errors (AUTH_001 - AUTH_010)</span>
+    AUTH_001(<span class="code-string">"AUTH_001"</span>), <span class="code-comment">// Unauthorized</span>
+    AUTH_002(<span class="code-string">"AUTH_002"</span>), <span class="code-comment">// Invalid Credentials</span>
+    AUTH_003(<span class="code-string">"AUTH_003"</span>), <span class="code-comment">// Token Expired</span>
+    
+    <span class="code-comment">// Validation Errors (VAL_001 - VAL_007)</span>
+    VAL_001(<span class="code-string">"VAL_001"</span>), <span class="code-comment">// Invalid Email Format</span>
+    VAL_002(<span class="code-string">"VAL_002"</span>); <span class="code-comment">// Password Too Weak</span>
+}
+        </div>
+        
+        <h3>ErrorCodeMapper (Android)</h3>
+        <div class="code-block">
+<span class="code-comment">// Maps ErrorCode to LocalizedString resource</span>
+<span class="code-keyword">object</span> <span class="code-function">ErrorCodeMapper</span> {
+    <span class="code-keyword">fun</span> <span class="code-function">mapErrorCodeToStringResource</span>(errorCode: String): Int {
+        <span class="code-keyword">return when</span> (errorCode) {
+            ErrorCode.SYS_001.code -> R.string.error_sys_001
+            ErrorCode.AUTH_002.code -> R.string.error_auth_002
+            ErrorCode.VAL_001.code -> R.string.error_val_001
+            <span class="code-keyword">else</span> -> R.string.error_unknown
+        }
+    }
+}
+        </div>
+        
+        <div class="section-divider"></div>
+        
+        <h2>📊 Complete Error Flow Example</h2>
+        <p>From API error to user-visible message:</p>
+        <div class="mermaid">
+sequenceDiagram
+    participant API as Backend API
+    participant Repo as Repository
+    participant VM as ViewModel
+    participant GEM as GlobalErrorManager
+    participant Mapper as ErrorCodeMapper
+    participant LS as LocalizedString
+    participant UI as Bottom Sheet
+    
+    API->>Repo: HTTP 401 Response
+    Repo->>VM: Result.failure(Exception)
+    VM->>VM: Map to ErrorCode.AUTH_002
+    VM->>GEM: showError(AUTH_002)
+    GEM->>Mapper: mapToLocalizedString(AUTH_002)
+    Mapper->>LS: ERROR_AUTH_002
+    LS->>UI: Resolved localized text
+    UI->>User: Display error message
+        </div>
+        
+        <h2>✅ Key Benefits</h2>
+        <ul>
+            <li><strong>Type Safety:</strong> ErrorCode enum prevents typos and invalid error codes</li>
+            <li><strong>Centralized:</strong> Single global error handling system for entire app</li>
+            <li><strong>Localized:</strong> Automatic translation to user's language (English/Arabic)</li>
+            <li><strong>Cross-Platform:</strong> Identical error handling on iOS and Android</li>
+            <li><strong>Maintainable:</strong> Add new errors by updating ErrorCode enum only</li>
+            <li><strong>Consistent UX:</strong> All errors displayed with same bottom sheet UI</li>
+        </ul>
+        
+        <h2>🔗 Related Documentation</h2>
+        <ul>
+            <li><a href="global-error-handling-sequence-diagram.html">Global Error Handling - Sequence Diagram</a></li>
+            <li><a href="../.github/instructions/development/error-code-contract.instructions.md">Error Code Contract</a></li>
+            <li><a href="../localization/strings_master.csv">Master Strings CSV</a></li>
+        </ul>
+    </div>
+    
+    <script>
+        mermaid.initialize({
+            startOnLoad: true,
+            theme: 'default',
+            flowchart: {
+                useMaxWidth: true,
+                htmlLabels: true,
+                curve: 'basis'
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,281 @@
+section,ios_key,android_key,english,arabic
+# Login Screen,,,,
+Login Screen,login.email.label,login_email_label,Email,البريد الإلكتروني
+Login Screen,login.password.label,login_password_label,Password,كلمة المرور
+Login Screen,login.button,login_button,Login,تسجيل الدخول
+Login Screen,login.welcome.title,login_welcome_title,Welcome,مرحباً
+Login Screen,login.subtitle,login_subtitle,Please login or register to continue,يرجى تسجيل الدخول أو التسجيل للمتابعة
+Login Screen,login.new.user.prompt,login_new_user_prompt,New User? Register as:,مستخدم جديد؟ سجل كـ:
+Login Screen,login.register.mom,login_register_mom,Mom,أم
+Login Screen,login.register.doctor,login_register_doctor,Doctor,طبيب
+# Mom Registration,,,,
+Mom Registration,mom.registration.title,mom_registration_title,Mom Registration,تسجيل الأم
+Mom Registration,mom.registration.full.name,mom_registration_full_name,Full Name,الاسم الكامل
+Mom Registration,mom.registration.email,mom_registration_email,Email,البريد الإلكتروني
+Mom Registration,mom.registration.phone,mom_registration_phone,Phone Number,رقم الهاتف
+Mom Registration,mom.registration.password,mom_registration_password,Password,كلمة المرور
+Mom Registration,mom.registration.confirm.password,mom_registration_confirm_password,Confirm Password,تأكيد كلمة المرور
+Mom Registration,mom.registration.select.photo,mom_registration_select_photo,Select Mom Photo,اختيار صورة الأم
+Mom Registration,mom.registration.select.nid.front,mom_registration_select_nid_front,Select NID Front Photo,اختيار صورة الهوية الأمامية
+Mom Registration,mom.registration.select.nid.back,mom_registration_select_nid_back,Select NID Back Photo,اختيار صورة الهوية الخلفية
+Mom Registration,mom.registration.marital.status,mom_registration_marital_status,Marital Status,الحالة الاجتماعية
+Mom Registration,mom.registration.single,mom_registration_single,Single,أعزب
+Mom Registration,mom.registration.married,mom_registration_married,Married,متزوج
+Mom Registration,mom.registration.divorced,mom_registration_divorced,Divorced,مطلق
+Mom Registration,mom.registration.widowed,mom_registration_widowed,Widowed,أرمل
+Mom Registration,mom.registration.photo.section.title,mom_registration_photo_section_title,Mom Photo,صورة الأم
+Mom Registration,mom.registration.photo.selected,mom_registration_photo_selected,Mom Photo: Selected,صورة الأم: تم اختيارها
+Mom Registration,mom.registration.nid.section.title,mom_registration_nid_section_title,NID Documents,وثائق الهوية الوطنية
+Mom Registration,mom.registration.nid.front.selected,mom_registration_nid_front_selected,NID Front: Selected,الهوية الأمامية: تم اختيارها
+Mom Registration,mom.registration.nid.back.selected,mom_registration_nid_back_selected,NID Back: Selected,الهوية الخلفية: تم اختيارها
+Mom Registration,mom.registration.register.button,mom_registration_register_button,Register,تسجيل
+# Doctor Registration,,,,
+Doctor Registration,doctor.registration.title,doctor_registration_title,Doctor Registration,تسجيل الطبيب
+Doctor Registration,doctor.registration.full.name,doctor_registration_full_name,Full Name,الاسم الكامل
+Doctor Registration,doctor.registration.email,doctor_registration_email,Email,البريد الإلكتروني
+Doctor Registration,doctor.registration.phone,doctor_registration_phone,Phone Number,رقم الهاتف
+Doctor Registration,doctor.registration.password,doctor_registration_password,Password,كلمة المرور
+Doctor Registration,doctor.registration.confirm.password,doctor_registration_confirm_password,Confirm Password,تأكيد كلمة المرور
+Doctor Registration,doctor.registration.specialization,doctor_registration_specialization,Medical Specialization,التخصص الطبي
+Doctor Registration,doctor.registration.cardiology,doctor_registration_cardiology,Cardiology,أمراض القلب
+Doctor Registration,doctor.registration.pediatrics,doctor_registration_pediatrics,Pediatrics,طب الأطفال
+Doctor Registration,doctor.registration.obstetrics,doctor_registration_obstetrics,Obstetrics & Gynecology,أمراض النساء والتوليد
+Doctor Registration,doctor.registration.general,doctor_registration_general,General Medicine,الطب العام
+Doctor Registration,doctor.registration.orthopedics,doctor_registration_orthopedics,Orthopedics,طب العظام
+Doctor Registration,doctor.registration.select.photo,doctor_registration_select_photo,Select Doctor Photo,اختيار صورة الطبيب
+Doctor Registration,doctor.registration.select.nid.front,doctor_registration_select_nid_front,Select NID Front Photo,اختيار صورة الهوية الأمامية
+Doctor Registration,doctor.registration.select.nid.back,doctor_registration_select_nid_back,Select NID Back Photo,اختيار صورة الهوية الخلفية
+Doctor Registration,doctor.registration.photo.section.title,doctor_registration_photo_section_title,Doctor Photo,صورة الطبيب
+Doctor Registration,doctor.registration.photo.selected,doctor_registration_photo_selected,Doctor Photo: Selected,صورة الطبيب: تم اختيارها
+Doctor Registration,doctor.registration.nid.section.title,doctor_registration_nid_section_title,NID Documents,وثائق الهوية الوطنية
+Doctor Registration,doctor.registration.nid.front.selected,doctor_registration_nid_front_selected,NID Front: Selected,الهوية الأمامية: تم اختيارها
+Doctor Registration,doctor.registration.nid.back.selected,doctor_registration_nid_back_selected,NID Back: Selected,الهوية الخلفية: تم اختيارها
+Doctor Registration,doctor.registration.register.button,doctor_registration_register_button,Register,تسجيل
+# Mom Profile,,,,
+Mom Profile,mom.profile.title,mom_profile_title,Mom Profile,الملف الشخصي للأم
+Mom Profile,mom.profile.edit,mom_profile_edit,Edit Profile,تعديل الملف الشخصي
+Mom Profile,mom.profile.save,mom_profile_save,Save Profile,حفظ الملف الشخصي
+Mom Profile,mom.profile.cancel,mom_profile_cancel,Cancel,إلغاء
+Mom Profile,mom.profile.saving.text,mom_profile_saving_text,Saving...,جارٍ الحفظ...
+Mom Profile,mom.profile.change.photo,mom_profile_change_photo,Change Photo,تغيير الصورة
+Mom Profile,mom.profile.full.name,mom_profile_full_name,Full Name,الاسم الكامل
+Mom Profile,mom.profile.email,mom_profile_email,Email,البريد الإلكتروني
+Mom Profile,mom.profile.phone,mom_profile_phone,Phone Number,رقم الهاتف
+Mom Profile,mom.profile.marital.status,mom_profile_marital_status,Marital Status,الحالة الاجتماعية
+Mom Profile,mom.profile.photo,mom_profile_photo,Profile Photo,الصورة الشخصية
+Mom Profile,mom.profile.updated.success,mom_profile_updated_success,Profile updated successfully,تم تحديث الملف الشخصي بنجاح
+Mom Profile,mom.profile.select.photo.title,mom_profile_select_photo_title,Select Photo,اختيار صورة
+Mom Profile,mom.profile.select.photo.message,mom_profile_select_photo_message,Choose how to add your profile photo,اختر كيفية إضافة صورة الملف الشخصي
+Mom Profile,mom.profile.gallery.button,mom_profile_gallery_button,Gallery,المعرض
+Mom Profile,mom.profile.camera.button,mom_profile_camera_button,Camera,الكاميرا
+# Doctor Profile,,,,
+Doctor Profile,doctor.profile.title,doctor_profile_title,Doctor Profile,الملف الشخصي للطبيب
+Doctor Profile,doctor.profile.edit,doctor_profile_edit,Edit Profile,تعديل الملف الشخصي
+Doctor Profile,doctor.profile.save,doctor_profile_save,Save Profile,حفظ الملف الشخصي
+Doctor Profile,doctor.profile.cancel,doctor_profile_cancel,Cancel,إلغاء
+Doctor Profile,doctor.profile.full.name,doctor_profile_full_name,Full Name,الاسم الكامل
+Doctor Profile,doctor.profile.email,doctor_profile_email,Email,البريد الإلكتروني
+Doctor Profile,doctor.profile.phone,doctor_profile_phone,Phone Number,رقم الهاتف
+Doctor Profile,doctor.profile.specialization,doctor_profile_specialization,Medical Specialization,التخصص الطبي
+Doctor Profile,doctor.profile.change.photo,doctor_profile_change_photo,Change Photo,تغيير الصورة
+Doctor Profile,doctor.profile.saving.text,doctor_profile_saving_text,Saving...,جارٍ الحفظ...
+Doctor Profile,doctor.profile.license.number,doctor_profile_license_number,License Number,رقم الترخيص
+Doctor Profile,doctor.profile.years.experience,doctor_profile_years_experience,Years of Experience,سنوات الخبرة
+Doctor Profile,doctor.profile.select.photo.title,doctor_profile_select_photo_title,Select Photo,اختيار صورة
+Doctor Profile,doctor.profile.select.photo.message,doctor_profile_select_photo_message,Choose how to add your profile photo,اختر كيفية إضافة صورة الملف الشخصي
+Doctor Profile,doctor.profile.gallery.button,doctor_profile_gallery_button,Gallery,المعرض
+Doctor Profile,doctor.profile.camera.button,doctor_profile_camera_button,Camera,الكاميرا
+# Photo Selection,,,,
+Photo Selection,photo.select.source,photo_select_source,Select Photo Source,اختيار مصدر الصورة
+Photo Selection,photo.camera,photo_camera,Camera,الكاميرا
+Photo Selection,photo.gallery,photo_gallery,Gallery,المعرض
+Photo Selection,photo.cancel,photo_cancel,Cancel,إلغاء
+# Splash Screen,,,,
+Splash Screen,splash.title,splash_title,Mom Care Platform,منصة رعاية الأم
+Splash Screen,splash.initializing,splash_initializing,Initializing...,جارٍ التهيئة...
+# Success Screen,,,,
+Success Screen,success.title,success_title,Registration Successful!,تم التسجيل بنجاح!
+Success Screen,success.welcome.message,success_welcome_message,Welcome to Mom Care Platform! Your registration is complete.,مرحباً بك في منصة رعاية الأم! تم إكمال تسجيلك بنجاح.
+Success Screen,success.continue.button,success_continue_button,Continue to Home,المتابعة إلى الرئيسية
+# Home Screen,,,,
+Home Screen,home.good.morning,home_good_morning,Good Morning,صباح الخير
+Home Screen,home.good.afternoon,home_good_afternoon,Good Afternoon,مساء الخير
+Home Screen,home.good.evening,home_good_evening,Good Evening,مساء الخير
+Home Screen,home.logout,home_logout,Logout,تسجيل الخروج
+Home Screen,home.welcome,home_welcome,Welcome,مرحباً
+# Mom Dashboard,,,,
+Mom Dashboard,mom.dashboard.welcome,mom_dashboard_welcome,Welcome to Mom Care,مرحباً بك في رعاية الأم
+Mom Dashboard,mom.dashboard.subtitle,mom_dashboard_subtitle,Your journey to better health starts here,رحلتك نحو صحة أفضل تبدأ من هنا
+Mom Dashboard,mom.dashboard.store.title,mom_dashboard_store_title,E-commerce Store,المتجر الإلكتروني
+Mom Dashboard,mom.dashboard.store.description,mom_dashboard_store_description,Browse products and make purchases,تصفح المنتجات وقم بالشراء
+Mom Dashboard,mom.dashboard.browse.products,mom_dashboard_browse_products,Browse Products,تصفح المنتجات
+Mom Dashboard,mom.dashboard.cart.title,mom_dashboard_cart_title,Shopping Cart,عربة التسوق
+Mom Dashboard,mom.dashboard.cart.empty,mom_dashboard_cart_empty,Your cart is empty,عربة التسوق فارغة
+Mom Dashboard,mom.welcome.title,mom_welcome_title,Welcome to Mom Care,مرحباً بك في رعاية الأم
+Mom Dashboard,mom.health.journey.subtitle,mom_health_journey_subtitle,Your journey to better health starts here,رحلتك نحو صحة أفضل تبدأ من هنا
+# Doctor Dashboard,,,,
+Doctor Dashboard,doctor.dashboard.checking.authorization,doctor_dashboard_checking_authorization,Checking authorization...,جاري التحقق من التفويض...
+Doctor Dashboard,doctor.dashboard.welcome,doctor_dashboard_welcome,Welcome to your dashboard!,مرحباً بك في لوحة التحكم!
+Doctor Dashboard,doctor.dashboard.account.approved,doctor_dashboard_account_approved,Your account is approved and ready to use.,تم الموافقة على حسابك وهو جاهز للاستخدام.
+Doctor Dashboard,doctor.dashboard.waiting.title,doctor_dashboard_waiting_title,Waiting for Admin Approval,في انتظار موافقة المدير
+Doctor Dashboard,doctor.dashboard.waiting.message,doctor_dashboard_waiting_message,Your account is pending admin approval. You will be able to access the dashboard once approved.,حسابك في انتظار موافقة المدير. ستتمكن من الوصول إلى لوحة التحكم بمجرد الموافقة.
+Doctor Dashboard,doctor.dashboard.refresh.status,doctor_dashboard_refresh_status,Refresh Status,تحديث الحالة
+Doctor Dashboard,doctor.dashboard.logout,doctor_dashboard_logout,Logout,تسجيل الخروج
+Doctor Dashboard,doctor.waiting.approval.title,doctor_waiting_approval_title,Waiting for Approval,في انتظار الموافقة
+Doctor Dashboard,doctor.waiting.admin.approval,doctor_waiting_admin_approval,Waiting for Admin Approval,في انتظار موافقة المشرف
+Doctor Dashboard,doctor.waiting.review.message,doctor_waiting_review_message,Your doctor account is currently being reviewed by our admin team. You will receive a notification once your account has been approved.,حساب الطبيب الخاص بك قيد المراجعة من قبل فريق الإدارة. ستتلقى إشعاراً بمجرد الموافقة على حسابك.
+Doctor Dashboard,doctor.pending.approval.message,doctor_pending_approval_message,Your account is pending admin approval. You will be able to access the dashboard once approved.,حسابك في انتظار موافقة المشرف. ستتمكن من الوصول إلى لوحة التحكم بمجرد الموافقة.
+Doctor Dashboard,doctor.what.happens.next,doctor_what_happens_next,What happens next?,ماذا يحدث بعد ذلك؟
+Doctor Dashboard,doctor.approval.steps,doctor_approval_steps,• Our team will verify your medical credentials\n• You'll receive an email notification once approved\n• Full dashboard access will be granted upon approval,• سيقوم فريقنا بالتحقق من أوراق اعتمادك الطبية\n• ستتلقى إشعاراً عبر البريد الإلكتروني بمجرد الموافقة\n• سيتم منح الوصول الكامل للوحة التحكم عند الموافقة
+Doctor Dashboard,doctor.welcome.dashboard,doctor_welcome_dashboard,Welcome to your dashboard!,مرحباً بك في لوحة التحكم الخاصة بك!
+Doctor Dashboard,doctor.account.approved.ready,doctor_account_approved_ready,Your account is approved and ready to use.,تم الموافقة على حسابك وهو جاهز للاستخدام.
+# Store & Cart,,,,
+Store,store.title,store_title,Store,المتجر
+Store,store.coming.soon,store_coming_soon,Coming Soon,قريباً
+Store,store.description,store_description,Your marketplace for healthcare products and services,السوق الخاص بك للمنتجات والخدمات الصحية
+Store,store.browse.button,store_browse_button,Browse Store,تصفح المتجر
+Store,store.description.simple,store_description_simple,Shop for products and services tailored for moms.,تسوق للمنتجات والخدمات المصممة للأمهات.
+Store,mom.store.title,mom_store_title,Mom Store,متجر الأم
+Store,mom.store.welcome,mom_store_welcome,Welcome to the Mom Store! Here you can browse and purchase products specially curated for mothers.,مرحباً بك في متجر الأم! يمكنك هنا تصفح وشراء المنتجات المصممة خصيصاً للأمهات.
+Store,store.coming.soon.message,store_coming_soon_message,We're working hard to bring you the best shopping experience. Stay tuned for updates!,نعمل بجد لنقدم لك أفضل تجربة تسوق. ترقب التحديثات!
+Cart,shopping.cart.title,shopping_cart_title,Shopping Cart,عربة التسوق
+Cart,cart.empty.message,cart_empty_message,Your cart is empty. Add items from the store to see them here.,عربة التسوق فارغة. أضف عناصر من المتجر لتراها هنا.
+Cart,cart.functionality.coming.soon,cart_functionality_coming_soon,Cart functionality coming soon,وظائف عربة التسوق قريباً
+Cart,cart.empty.detailed,cart_empty_detailed,Your cart is currently empty. Browse our store to add items to your cart.,عربة التسوق فارغة حالياً. تصفح متجرنا لإضافة عناصر إلى عربة التسوق.
+Cart,start.shopping.button,start_shopping_button,Start Shopping,ابدأ التسوق
+Cart,visit.store.message,visit_store_message,Visit our store to discover amazing products for you and your family.,زُر متجرنا لاكتشاف منتجات رائعة لك ولعائلتك.
+# More Screen,,,,
+More Screen,more.logout,more_logout,Logout,تسجيل الخروج
+More Screen,more.settings.title,more_settings_title,Settings,الإعدادات
+More Screen,more.about.title,more_about_title,About,حول
+More Screen,more.contact.us,more_contact_us,Contact Us,اتصل بنا
+More Screen,more.contact.us.subtitle,more_contact_us_subtitle,Get help and support,احصل على المساعدة والدعم
+More Screen,more.about.app,more_about_app,About App,حول التطبيق
+More Screen,more.about.app.subtitle,more_about_app_subtitle,Version 1.0.0,الإصدار 1.0.0
+More Screen,more.privacy.policy,more_privacy_policy,Privacy Policy,سياسة الخصوصية
+More Screen,more.terms.of.service,more_terms_of_service,Terms of Service,شروط الخدمة
+More Screen,more.profile.header.title,more_profile_header_title,Profile,الملف الشخصي
+# Navigation,,,,
+Navigation,nav.home,nav_home,Home,الرئيسية
+Navigation,nav.store,nav_store,Store,المتجر
+Navigation,nav.cart,nav_cart,Cart,السلة
+Navigation,nav.more,nav_more,More,المزيد
+# Language Settings,,,,
+Language Settings,language.settings.title,language_settings_title,Language Settings,إعدادات اللغة
+Language Settings,language.english,language_english,English,English
+Language Settings,language.arabic,language_arabic,العربية,العربية
+Language Settings,language.system,language_system,System Default,افتراضي النظام
+Language Settings,language.change.title,language_change_title,Change Language,تغيير اللغة
+Language Settings,language.change.message,language_change_message,Select your preferred language,اختر لغتك المفضلة
+# Common,,,,
+Common,common.back.button,common_back_button,Back,رجوع
+Common,common.logout.button,common_logout_button,Logout,تسجيل الخروج
+Common,common.loading,common_loading,Loading...,جاري التحميل...
+Common,common.error,common_error,Error,خطأ
+Common,common.ok,common_ok,OK,موافق
+Common,common.cancel,common_cancel,Cancel,إلغاء
+Common,common.save,common_save,Save,حفظ
+Common,common.continue.shopping,common_continue_shopping,Continue Shopping,متابعة التسوق
+Common,refresh.status.button,refresh_status_button,Refresh Status,تحديث الحالة
+# Accessibility,,,,
+Accessibility,cd.back.button,cd_back_button,Back,رجوع
+Accessibility,cd.welcome.image,cd_welcome_image,Welcome,مرحباً
+Accessibility,cd.store.image,cd_store_image,Store,المتجر
+Accessibility,cd.cart.image,cd_cart_image,Cart,عربة التسوق
+Accessibility,cd.waiting.image,cd_waiting_image,Waiting,انتظار
+Accessibility,cd.logout.button,cd_logout_button,Logout,تسجيل الخروج
+Accessibility,cd.view.profile,cd_view_profile,View Profile,عرض الملف الشخصي
+Accessibility,cd.waiting.approval,cd_waiting_approval,Waiting for approval,في انتظار الموافقة
+Accessibility,cd.mom.care.logo,cd_mom_care_logo,Mom Care Logo,شعار رعاية الأم
+Accessibility,cd.open.menu.item,cd_open_menu_item,Open,فتح
+# Demo/Default Values,,,,
+Demo,demo.user.name,demo_user_name,Demo User,مستخدم تجريبي
+Demo,demo.user.email,demo_user_email,demo.user@example.com,demo.user@example.com
+Demo,demo.password,demo_password,password,كلمة المرور
+Demo,demo.doctor.name,demo_doctor_name,Dr. Demo,دكتور تجريبي
+Demo,demo.doctor.email,demo_doctor_email,dr.demo@example.com,dr.demo@example.com
+# Validation,,,,
+Validation,validation.email.invalid,validation_email_invalid,Please enter a valid email address,يرجى إدخال عنوان بريد إلكتروني صحيح
+Validation,validation.password.short,validation_password_short,Password must be at least 8 characters,يجب أن تكون كلمة المرور 8 أحرف على الأقل
+Validation,validation.password.mismatch,validation_password_mismatch,Passwords do not match,كلمات المرور غير متطابقة
+Validation,validation.field.required,validation_field_required,This field is required,هذا الحقل مطلوب
+Validation,validation.phone.invalid,validation_phone_invalid,Please enter a valid phone number,يرجى إدخال رقم هاتف صحيح
+# App Info,,,,
+App Info,app.name,app_name,Mom Care,رعاية الأم
+App Info,app.title,app_title,MomProj,مشروع الأم
+# Error Handling,,,,
+Error Handling,error.category.system,error_category_system,System Error,خطأ في النظام
+Error Handling,error.category.auth,error_category_auth,Authentication Error,خطأ في المصادقة
+Error Handling,error.category.user,error_category_user,User Error,خطأ في المستخدم
+Error Handling,error.category.validation,error_category_validation,Input Error,خطأ في الإدخال
+Error Handling,error.category.ecommerce,error_category_ecommerce,Store Error,خطأ في المتجر
+Error Handling,error.category.cart,error_category_cart,Cart Error,خطأ في السلة
+Error Handling,error.category.order,error_category_order,Order Error,خطأ في الطلب
+Error Handling,error.category.payment,error_category_payment,Payment Error,خطأ في الدفع
+Error Handling,error.button.dismiss,error_button_dismiss,OK,حسناً
+Error Handling,error.button.retry,error_button_retry,Try Again,حاول مرة أخرى
+# System Errors (SYS_XXX),,,,
+System Errors,error.sys.001,error_sys_001,Internal server error. Please try again later.,خطأ داخلي في الخادم. يرجى المحاولة مرة أخرى لاحقاً.
+System Errors,error.sys.002,error_sys_002,Service is currently unavailable. Please try again later.,الخدمة غير متاحة حالياً. يرجى المحاولة مرة أخرى لاحقاً.
+System Errors,error.sys.003,error_sys_003,Connection failed. Please check your internet connection.,فشل الاتصال. يرجى التحقق من اتصالك بالإنترنت.
+System Errors,error.sys.004,error_sys_004,Request timed out. Please try again.,انتهت مهلة الطلب. يرجى المحاولة مرة أخرى.
+System Errors,error.sys.010,error_sys_010,An unexpected error occurred. Please contact support.,حدث خطأ غير متوقع. يرجى الاتصال بالدعم الفني.
+# Authentication Errors (AUTH_XXX),,,,
+Auth Errors,error.auth.001,error_auth_001,Access denied. Please log in again.,تم رفض الوصول. يرجى تسجيل الدخول مرة أخرى.
+Auth Errors,error.auth.002,error_auth_002,Invalid email or password. Please try again.,بريد إلكتروني أو كلمة مرور غير صحيحة. يرجى المحاولة مرة أخرى.
+Auth Errors,error.auth.003,error_auth_003,Your session has expired. Please log in again.,انتهت صلاحية جلستك. يرجى تسجيل الدخول مرة أخرى.
+Auth Errors,error.auth.004,error_auth_004,Invalid authentication token. Please log in again.,رمز المصادقة غير صالح. يرجى تسجيل الدخول مرة أخرى.
+Auth Errors,error.auth.005,error_auth_005,Authentication required. Please log in to continue.,المصادقة مطلوبة. يرجى تسجيل الدخول للمتابعة.
+Auth Errors,error.auth.006,error_auth_006,User account not found. Please check your credentials.,حساب المستخدم غير موجود. يرجى التحقق من بياناتك.
+Auth Errors,error.auth.007,error_auth_007,Access forbidden. You don't have permission to perform this action.,الوصول ممنوع. ليس لديك إذن لتنفيذ هذا الإجراء.
+Auth Errors,error.auth.008,error_auth_008,Account is temporarily locked. Please try again later.,الحساب مقفل مؤقتاً. يرجى المحاولة مرة أخرى لاحقاً.
+Auth Errors,error.auth.009,error_auth_009,Session refresh failed. Please log in again.,فشل تحديث الجلسة. يرجى تسجيل الدخول مرة أخرى.
+Auth Errors,error.auth.010,error_auth_010,Invalid refresh token. Please log in again.,رمز التحديث غير صالح. يرجى تسجيل الدخول مرة أخرى.
+# User Management Errors (USER_XXX),,,,
+User Errors,error.user.001,error_user_001,User not found. Please check the information provided.,المستخدم غير موجود. يرجى التحقق من المعلومات المقدمة.
+User Errors,error.user.002,error_user_002,An account with this email already exists.,يوجد بالفعل حساب بهذا البريد الإلكتروني.
+User Errors,error.user.003,error_user_003,Invalid user information. Please check your input.,معلومات المستخدم غير صالحة. يرجى التحقق من إدخالك.
+User Errors,error.user.004,error_user_004,Failed to update profile. Please try again.,فشل تحديث الملف الشخصي. يرجى المحاولة مرة أخرى.
+User Errors,error.user.005,error_user_005,Failed to create ID record. Please try again.,فشل إنشاء سجل الهوية. يرجى المحاولة مرة أخرى.
+User Errors,error.user.006,error_user_006,Failed to create mom profile. Please try again.,فشل إنشاء ملف الأم الشخصي. يرجى المحاولة مرة أخرى.
+User Errors,error.user.007,error_user_007,Failed to create doctor profile. Please try again.,فشل إنشاء ملف الطبيب الشخصي. يرجى المحاولة مرة أخرى.
+User Errors,error.user.008,error_user_008,Failed to create user account. Please try again.,فشل إنشاء حساب المستخدم. يرجى المحاولة مرة أخرى.
+User Errors,error.user.009,error_user_009,File upload failed. Please try again.,فشل تحميل الملف. يرجى المحاولة مرة أخرى.
+User Errors,error.user.010,error_user_010,Invalid file type. Please select a valid image file.,نوع ملف غير صالح. يرجى اختيار ملف صورة صالح.
+# Validation Errors (VAL_XXX),,,,
+Validation Errors,error.val.001,error_val_001,Please check your input and try again.,يرجى التحقق من إدخالك والمحاولة مرة أخرى.
+Validation Errors,error.val.002,error_val_002,Please enter a valid email address.,يرجى إدخال عنوان بريد إلكتروني صالح.
+Validation Errors,error.val.003,error_val_003,Password is too weak. Please use a stronger password.,كلمة المرور ضعيفة جداً. يرجى استخدام كلمة مرور أقوى.
+Validation Errors,error.val.004,error_val_004,Please fill in all required fields.,يرجى ملء جميع الحقول المطلوبة.
+Validation Errors,error.val.005,error_val_005,Invalid data provided. Please check your input.,بيانات غير صالحة. يرجى التحقق من إدخالك.
+Validation Errors,error.val.006,error_val_006,This information already exists. Please use different details.,هذه المعلومات موجودة بالفعل. يرجى استخدام تفاصيل مختلفة.
+Validation Errors,error.val.007,error_val_007,Please enter a valid phone number.,يرجى إدخال رقم هاتف صالح.
+# E-commerce Errors (ECOM_XXX),,,,
+Ecommerce Errors,error.ecom.001,error_ecom_001,Product not found. It may have been removed or is no longer available.,المنتج غير موجود. ربما تم حذفه أو لم يعد متاحاً.
+Ecommerce Errors,error.ecom.002,error_ecom_002,Category not found. Please try browsing other categories.,الفئة غير موجودة. يرجى تصفح فئات أخرى.
+Ecommerce Errors,error.ecom.003,error_ecom_003,Product variant not found. Please select a different option.,نوع المنتج غير موجود. يرجى اختيار خيار مختلف.
+Ecommerce Errors,error.ecom.004,error_ecom_004,Seller not found. This store may no longer be available.,البائع غير موجود. قد لا يكون هذا المتجر متاحاً بعد الآن.
+Ecommerce Errors,error.ecom.005,error_ecom_005,Insufficient stock. Please reduce the quantity or try again later.,المخزون غير كافٍ. يرجى تقليل الكمية أو المحاولة مرة أخرى لاحقاً.
+Ecommerce Errors,error.ecom.006,error_ecom_006,Invalid price information. Please refresh and try again.,معلومات السعر غير صالحة. يرجى التحديث والمحاولة مرة أخرى.
+Ecommerce Errors,error.ecom.007,error_ecom_007,Product already exists with this information.,المنتج موجود بالفعل بهذه المعلومات.
+Ecommerce Errors,error.ecom.008,error_ecom_008,Category already exists with this name.,الفئة موجودة بالفعل بهذا الاسم.
+Ecommerce Errors,error.ecom.009,error_ecom_009,Special offer not found. It may have expired.,العرض الخاص غير موجود. ربما انتهت صلاحيته.
+# Shopping Cart Errors (CART_XXX),,,,
+Cart Errors,error.cart.001,error_cart_001,Shopping cart not found. Please refresh and try again.,عربة التسوق غير موجودة. يرجى التحديث والمحاولة مرة أخرى.
+Cart Errors,error.cart.002,error_cart_002,Item not found in cart. It may have been removed.,العنصر غير موجود في السلة. ربما تم حذفه.
+Cart Errors,error.cart.003,error_cart_003,Invalid quantity. Please enter a valid number.,كمية غير صالحة. يرجى إدخال رقم صالح.
+Cart Errors,error.cart.004,error_cart_004,Failed to update cart. Please try again.,فشل تحديث السلة. يرجى المحاولة مرة أخرى.
+Cart Errors,error.cart.005,error_cart_005,Failed to remove item from cart. Please try again.,فشل حذف العنصر من السلة. يرجى المحاولة مرة أخرى.
+Cart Errors,error.cart.006,error_cart_006,Failed to clear cart. Please try again.,فشل مسح السلة. يرجى المحاولة مرة أخرى.
+# Order Management Errors (ORDER_XXX),,,,
+Order Errors,error.order.001,error_order_001,Order not found. Please check your order history.,الطلب غير موجود. يرجى التحقق من تاريخ طلباتك.
+Order Errors,error.order.002,error_order_002,Invalid order status. Please contact support.,حالة الطلب غير صالحة. يرجى الاتصال بالدعم الفني.
+Order Errors,error.order.003,error_order_003,Failed to create order. Please try again.,فشل إنشاء الطلب. يرجى المحاولة مرة أخرى.
+Order Errors,error.order.004,error_order_004,Failed to update order. Please contact support.,فشل تحديث الطلب. يرجى الاتصال بالدعم الفني.
+Order Errors,error.order.005,error_order_005,Order has already been cancelled and cannot be modified.,تم إلغاء الطلب بالفعل ولا يمكن تعديله.
+# Payment Errors (PAY_XXX),,,,
+Payment Errors,error.pay.001,error_pay_001,Payment information not found. Please try again.,معلومات الدفع غير موجودة. يرجى المحاولة مرة أخرى.
+Payment Errors,error.pay.002,error_pay_002,Payment failed. Please check your payment method and try again.,فشل الدفع. يرجى التحقق من طريقة الدفع والمحاولة مرة أخرى.
+Payment Errors,error.pay.003,error_pay_003,Invalid payment method. Please select a different payment option.,طريقة دفع غير صالحة. يرجى اختيار خيار دفع مختلف.
+Payment Errors,error.pay.004,error_pay_004,Transaction failed. Please try again or contact your bank.,فشل المعاملة. يرجى المحاولة مرة أخرى أو الاتصال بالبنك.
+Payment Errors,error.pay.005,error_pay_005,Payment has already been processed for this order.,تمت معالجة الدفع بالفعل لهذا الطلب.
