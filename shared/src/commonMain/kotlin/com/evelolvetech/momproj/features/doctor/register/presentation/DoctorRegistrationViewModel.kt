@@ -173,7 +173,8 @@ class DoctorRegistrationViewModel(
                         appStateManager.saveAuthSession(
                             token = response.token,
                             userId = response.userId,
-                            userType = UserType.DOCTOR
+                            userType = UserType.DOCTOR,
+                            refreshToken = response.refreshToken
                         )
                         sendEffect(DoctorRegistrationEffect.NavigateToDoctorHome(response.userId))
                     },

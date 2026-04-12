@@ -4,6 +4,7 @@ import com.evelolvetech.momproj.features.mom.register.presentation.models.MomReg
 
 data class MomRegisterDomainModel(
     val token: String,
+    val refreshToken: String = "",
     val userId: String,
     val userType: String
 )
@@ -11,6 +12,7 @@ data class MomRegisterDomainModel(
 fun MomRegisterDomainModel.toUiModel(): MomRegisterUiModel {
     return MomRegisterUiModel(
         token = token,
+        refreshToken = refreshToken,
         userId = userId,
         userType = userType
     )

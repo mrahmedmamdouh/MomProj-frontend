@@ -126,7 +126,8 @@ class MomRegistrationViewModel(
                     appStateManager.saveAuthSession(
                         token = registrationResponse.token,
                         userType = UserType.valueOf(registrationResponse.userType.uppercase()),
-                        userId = registrationResponse.userId
+                        userId = registrationResponse.userId,
+                        refreshToken = registrationResponse.refreshToken
                     )
                     
                     updateState(currentState.copy(isLoading = false))

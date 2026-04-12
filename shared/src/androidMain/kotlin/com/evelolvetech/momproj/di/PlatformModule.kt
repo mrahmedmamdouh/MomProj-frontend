@@ -46,9 +46,9 @@ fun androidPlatformModule(context: Context) = module {
                 level = LogLevel.ALL
             }
             install(HttpTimeout) {
-                requestTimeoutMillis = 30000
-                connectTimeoutMillis = 10000
-                socketTimeoutMillis = 30000
+                requestTimeoutMillis = 120000
+                connectTimeoutMillis = 60000
+                socketTimeoutMillis = 120000
             }
         }
     }

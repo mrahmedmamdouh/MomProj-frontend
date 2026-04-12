@@ -6,8 +6,12 @@ import com.evelolvetech.momproj.shared.auth.domain.repositories.IAuthRepository
 class SaveAuthSessionUseCase(
     private val authRepository: IAuthRepository
 ) {
-    suspend fun execute(token: String, userType: UserType, userId: String): Result<Unit> {
-        return authRepository.saveAuthSession(token, userType, userId)
+    suspend fun execute(token: String, userType: UserType, userId: String, refreshToken: String = ""): Result<Unit> {
+        return if (refreshToken.isNotBlank()) {
+            authRepository.saveAuthSessionWithRefreshToken(token, refreshToken, userType, userId)
+        } else {
+            authRepository.saveAuthSession(token, userType, userId)
+        }
     }
 }
 

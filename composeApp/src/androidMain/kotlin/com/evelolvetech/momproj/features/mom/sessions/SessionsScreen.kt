@@ -192,7 +192,7 @@ private fun BrowseSessionsContent(uiState: SessionsUiState, viewModel: SessionsV
 
 @Composable
 private fun MyBookingsContent(uiState: SessionsUiState, viewModel: SessionsViewModel, onNavigateToLiveSession: (String) -> Unit) {
-    LaunchedEffect(Unit) { viewModel.handleEvent(SessionsEvent.LoadMyBookings) }
+    LaunchedEffect("my_bookings_loaded") { viewModel.handleEvent(SessionsEvent.LoadMyBookings) }
 
     if (uiState.myBookings.isEmpty()) {
         Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {

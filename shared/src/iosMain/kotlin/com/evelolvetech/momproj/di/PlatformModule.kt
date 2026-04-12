@@ -49,9 +49,9 @@ val iosPlatformModule = module {
                 level = LogLevel.ALL
             }
             install(HttpTimeout) {
-                requestTimeoutMillis = 30_000
-                connectTimeoutMillis = 10_000
-                socketTimeoutMillis = 30_000
+                requestTimeoutMillis = 120_000
+                connectTimeoutMillis = 60_000
+                socketTimeoutMillis = 120_000
             }
         }
     }

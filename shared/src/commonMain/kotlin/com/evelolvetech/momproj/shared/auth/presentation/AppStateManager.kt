@@ -53,11 +53,11 @@ class AppStateManager(
         }
     }
 
-    suspend fun saveAuthSession(token: String, userType: UserType, userId: String) {
+    suspend fun saveAuthSession(token: String, userType: UserType, userId: String, refreshToken: String = "") {
         try {
             clearAllAppDataUseCase.execute().getOrThrow()
             httpClientProvider.refreshClient()
-            saveAuthSessionUseCase.execute(token, userType, userId).getOrThrow()
+            saveAuthSessionUseCase.execute(token, userType, userId, refreshToken).getOrThrow()
             val authSession = AuthSession(token, userType, userId)
 
             when (userType) {
