@@ -1,4 +1,8 @@
+// Optional suffix for bundle id experiments; leave empty for App Store / default id
 TEAM_ID=
+
+// Apple Developer Program team (10-character id from developer.apple.com / Membership)
+APPLE_DEVELOPMENT_TEAM = 27H4C8F87C
 
 PRODUCT_NAME=MomProj
 PRODUCT_BUNDLE_IDENTIFIER=com.evelolvetech.momproj.MomProj$(TEAM_ID)

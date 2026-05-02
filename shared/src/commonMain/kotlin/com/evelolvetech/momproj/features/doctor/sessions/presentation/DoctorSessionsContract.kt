@@ -3,6 +3,7 @@ package com.evelolvetech.momproj.features.doctor.sessions.presentation
 import com.evelolvetech.momproj.features.doctor.sessions.domain.models.*
 import com.evelolvetech.momproj.features.doctor.sessions.domain.repositories.IDoctorSessionRepository
 import com.evelolvetech.momproj.presentation.base.*
+import kotlinx.datetime.Clock
 
 data class DoctorSessionsUiState(
     val isLoading: Boolean = false,
@@ -22,7 +23,7 @@ data class DoctorSessionsUiState(
     val createVenueCity: String = "",
     val createVenueType: String = "CAFE",
     val createVenueNotes: String = "",
-    val createScheduledAt: Long = System.currentTimeMillis() + 7 * 24 * 60 * 60 * 1000L,
+    val createScheduledAt: Long = Clock.System.now().toEpochMilliseconds() + 7 * 24 * 60 * 60 * 1000L,
     val error: String? = null,
     val snackbarMessage: String? = null
 ) : UiState()
